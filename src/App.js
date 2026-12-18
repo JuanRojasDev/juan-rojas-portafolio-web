@@ -12,7 +12,7 @@ import CTASection from "./components/studio/CTASection";
 import PageCurtain from "./components/studio/PageCurtain";
 import CurveTop from "./components/studio/CurveTop";
 import { useLanguage } from "./context/LanguageContext";
-import FotoImg from "./images/juan-hero.jpg";
+import FotoImg from "./images/juan-hero.webp";
 
 import Home from "./pages/Home";
 import Work from "./pages/Work";

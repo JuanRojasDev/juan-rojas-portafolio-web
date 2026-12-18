@@ -22,6 +22,7 @@ const studioEn = {
   available: "Available for work",
   hero_line_1: "Full-Stack",
   hero_line_2: "Developer",
+  hero_line_3: "specialized in AI",
   located: "Located in Bogotá, D.C Colombia",
   located_l1: "Located in",
   located_l2: "Bogotá, D.C",
@@ -30,7 +31,7 @@ const studioEn = {
   statement:
     "I turn scattered data into systems people actually use: analysis, report automation, AI models, applications — and the design that holds them together.",
   about_short:
-    "Full stack developer working across web, mobile and AI. I care about systems that hold up after launch, not just demos that look good on a slide.",
+    "Full-stack developer specialized in AI: I build the whole product and put language models to work inside it. I care about systems that hold up after launch, not just demos that look good on a slide.",
   about_link: "About me",
   recent_work: "Recent work",
   more_work: "All work",
@@ -86,6 +87,7 @@ const studioEs = {
   available: "Disponible para trabajar",
   hero_line_1: "Desarrollador",
   hero_line_2: "Full-Stack",
+  hero_line_3: "especializado en IA",
   located: "Ubicado en Bogotá, D.C Colombia",
   located_l1: "Ubicado en",
   located_l2: "Bogotá, D.C",
@@ -94,7 +96,7 @@ const studioEs = {
   statement:
     "Convierto datos dispersos en sistemas que se usan a diario: análisis, automatización de informes, modelos de IA, aplicaciones — y el diseño que los sostiene.",
   about_short:
-    "Desarrollador full stack entre web, móvil e IA. Me importa que los sistemas aguanten después del lanzamiento, no que se vean bien en una diapositiva.",
+    "Desarrollador full-stack especializado en IA: construyo el producto completo y pongo a trabajar modelos de lenguaje dentro de él. Me importa que los sistemas aguanten después del lanzamiento, no que se vean bien en una diapositiva.",
   about_link: "Sobre mí",
   recent_work: "Trabajo reciente",
   more_work: "Todo el trabajo",
@@ -245,7 +247,7 @@ export const translations = {
       id: 3,
       role: "Full-Stack Developer",
       company: "Bodytech and Athletic Gym",
-      date: "Jan 15, 2024 - Feb 10, 2025",
+      date: "Mar 27, 2025 - Jan 19, 2026",
       desc: "• Collaborated on the development and optimization of modern web interfaces focused on user experience and performance. Worked with React, TypeScript, and Tailwind CSS to build reusable components and responsive designs. Integrated frontend services with REST APIs and contributed to performance optimization, accessibility improvements, and visually engaging interfaces for fitness and wellness platforms.",
       skills: [
         "React",
@@ -336,7 +338,7 @@ export const translations = {
   experience_3: {
     role: "Full-Stack Developer",
     company: "Bodytech and Athletic Gym",
-    date: "Jan 15, 2024 - Feb 10, 2025",
+    date: "Mar 27, 2025 - Jan 19, 2026",
     desc: "• Collaborated on the development and optimization of modern web interfaces focused on user experience and performance. Worked with React, TypeScript, and Tailwind CSS to build reusable components and responsive designs. Integrated frontend services with REST APIs and contributed to performance optimization, accessibility improvements, and visually engaging interfaces for fitness and wellness platforms.",
     skills: [
       "React",

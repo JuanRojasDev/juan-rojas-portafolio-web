@@ -9,7 +9,7 @@ import { RevealText, RevealBlock } from "../components/studio/Reveal";
 import WorkList from "../components/studio/WorkList";
 import Pill from "../components/studio/Pill";
 import { ArrowDownRight, GlobeIcon } from "../components/studio/Icons";
-import HeroPortrait from "../images/juan-hero.jpg";
+import HeroPortrait from "../images/juan-hero.webp";
 import { Page, Shell, LabelRow } from "../components/studio/Layout";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -38,12 +38,29 @@ const HeroPhoto = styled.div`
   img {
     position: absolute;
     left: 50%;
-    /* Baja para dejar aire sobre la cabeza y centrar el rostro */
-    bottom: -22vh;
+    /* Retrato de pecho hacia arriba: se apoya casi en el suelo para que el
+       rostro quede por encima de la cinta con el nombre. */
+    bottom: -6vh;
     transform: translateX(-50%);
-    width: min(46vw, 84vh);
+    width: min(40vw, 72vh);
     height: auto;
     max-width: none;
+    /* El retrato viene cortado a la altura de los hombros: se desvanecen los
+       bordes laterales para que no se vea un corte recto contra el gris. */
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 16%,
+      #000 84%,
+      transparent 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      #000 16%,
+      #000 84%,
+      transparent 100%
+    );
   }
 
   @media (max-width: 860px) {
@@ -56,10 +73,13 @@ const HeroPhoto = styled.div`
          pantalla, que es donde lo pone el referente:
          0.77*alto + desbordamiento = 0.70*vh, con el rostro al 23% del alto. */
       height: 100vh;
-      bottom: -7vh;
-      /* -63% y no -50%: el rostro esta al 63% del ancho del recorte, asi que
-         ese es el desplazamiento que lo deja centrado en pantalla. */
-      transform: translateX(-63%);
+      bottom: 0;
+      /* En movil el retrato es mas ancho que la pantalla: sin desvanecido */
+      -webkit-mask-image: none;
+      mask-image: none;
+      /* -54% y no -50%: la nariz esta al 54% del ancho del recorte, asi que
+         ese es el desplazamiento que deja el rostro centrado en pantalla. */
+      transform: translateX(-54%);
     }
   }
 `;
@@ -123,6 +143,11 @@ const Role = styled.div`
     bottom: 6vh;
     font-size: 5vw;
   }
+`;
+
+/* Tercera linea del rol: el enfoque, un punto mas discreto que el titulo */
+const RoleAccent = styled.span`
+  opacity: 0.78;
 `;
 
 const Arrow = styled.div`
@@ -380,6 +405,8 @@ const Home = () => {
           {translate("studio.hero_line_1")}
           <br />
           {translate("studio.hero_line_2")}
+          <br />
+          <RoleAccent>{translate("studio.hero_line_3")}</RoleAccent>
         </Role>
 
         <LocationPill>

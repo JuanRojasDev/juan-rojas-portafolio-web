@@ -3,7 +3,7 @@ import styled from "styled-components";
 import { useLanguage } from "../context/LanguageContext";
 import { experiences, education, frameworks } from "../data/constants";
 import { RevealText, RevealBlock } from "../components/studio/Reveal";
-import HeroPortrait from "../images/juan-hero.jpg";
+import HeroPortrait from "../images/juan-hero.webp";
 import { Page, Shell, PageHead, PageTitle } from "../components/studio/Layout";
 
 const Lede = styled.div`

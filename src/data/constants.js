@@ -11,7 +11,7 @@ export const Bio = {
   github: "https://github.com/JuanRojasDev",
   resume: "https://drive.google.com/file/d/171_sTgnxImwGVgEDIaILz0B0mko0e9YQ/view?usp=sharing",
   resume_en: "https://drive.google.com/file/d/1CiLBtWyJ9Rxx-1AUw_R3hRajIYIoDDKM/view?usp=sharing",
-  linkedin: "https://www.linkedin.com/in/juan-andres-rojas-salinas-2a74b31bb/",
+  linkedin: "https://www.linkedin.com/in/juan-andres-rojas/",
   gmail: "https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox?compose=DXDwSWxClxbMhjMTtxqgXlxCSLBWRlZKgdDqMKnqvBqbQlWzpthjTBZqRBmwLrnrnrGQctQFGjHFJcrkxCRcWNpcHBQBRBjzbDqgRkTsMJQvtfpWKxcvVjHL",
 };
 
@@ -432,7 +432,7 @@ export const projects = [
       {
         name: "Juan Andres Rojas",
         img: "https://i.ibb.co/n83kbthZ/114270458.jpg",
-        linkedin: "https://www.linkedin.com/in/juan-andres-rojas-salinas-2a74b31bb/",
+        linkedin: "https://www.linkedin.com/in/juan-andres-rojas/",
         github: "https://github.com/JuanRojasDev",
       },
     ],
@@ -461,7 +461,7 @@ export const projects = [
       {
         name: "Juan Andres Rojas",
         img: "https://i.ibb.co/n83kbthZ/114270458.jpg",
-        linkedin: "https://www.linkedin.com/in/juan-andres-rojas-salinas-2a74b31bb/",
+        linkedin: "https://www.linkedin.com/in/juan-andres-rojas/",
         github: "https://github.com/JuanRojasDev",
       },
     ],
@@ -490,7 +490,7 @@ export const projects = [
       {
         name: "Juan Andres Rojas",
         img: "https://i.ibb.co/n83kbthZ/114270458.jpg",
-        linkedin: "https://www.linkedin.com/in/juan-andres-rojas-salinas-2a74b31bb/",
+        linkedin: "https://www.linkedin.com/in/juan-andres-rojas/",
         github: "https://github.com/JuanRojasDev",
       },
     ],
@@ -520,7 +520,7 @@ export const projects = [
       {
         name: "Juan Andres Rojas",
         img: "https://i.ibb.co/n83kbthZ/114270458.jpg",
-        linkedin: "https://www.linkedin.com/in/juan-andres-rojas-salinas-2a74b31bb/",
+        linkedin: "https://www.linkedin.com/in/juan-andres-rojas/",
         github: "https://github.com/JuanRojasDev",
       },
       {
@@ -553,7 +553,7 @@ export const projects = [
       {
         name: "Juan Andres Rojas",
         img: "https://i.ibb.co/n83kbthZ/114270458.jpg",
-        linkedin: "https://www.linkedin.com/in/juan-andres-rojas-salinas-2a74b31bb/",
+        linkedin: "https://www.linkedin.com/in/juan-andres-rojas/",
         github: "https://github.com/JuanRojasDev",
       },
     ],
@@ -581,7 +581,7 @@ export const projects = [
       {
         name: "Juan Andres Rojas",
         img: "https://i.ibb.co/n83kbthZ/114270458.jpg",
-        linkedin: "https://www.linkedin.com/in/juan-andres-rojas-salinas-2a74b31bb/",
+        linkedin: "https://www.linkedin.com/in/juan-andres-rojas/",
         github: "https://github.com/JuanRojasDev",
       },
     ],
@@ -602,7 +602,7 @@ export const projects = [
       {
         name: "Juan Andres Rojas",
         img: "https://i.ibb.co/n83kbthZ/114270458.jpg",
-        linkedin: "https://www.linkedin.com/in/juan-andres-rojas-salinas-2a74b31bb/",
+        linkedin: "https://www.linkedin.com/in/juan-andres-rojas/",
         github: "https://github.com/JuanRojasDev",
       },
     ],
