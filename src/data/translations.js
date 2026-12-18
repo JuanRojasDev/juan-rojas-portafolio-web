@@ -29,7 +29,7 @@ const studioEn = {
   located_l3: "Colombia",
   scroll: "Scroll",
   statement:
-    "I turn scattered data into systems people actually use: analysis, report automation, AI models, applications — and the design that holds them together.",
+    "I build software end to end — web apps, APIs and cloud systems — and put AI to work inside it, so the manual work disappears.",
   about_short:
     "Full-stack developer specialized in AI: I build the whole product and put language models to work inside it. I care about systems that hold up after launch, not just demos that look good on a slide.",
   about_link: "About me",
@@ -56,7 +56,18 @@ const studioEn = {
 
   about_title: "About",
   about_lede:
-    "I am a developer from Colombia. I work across the full stack and I like the part of the job nobody posts about: making the thing actually work.",
+    "I'm a full-stack developer from Colombia, specialized in AI. I like the part of the job nobody posts about: making the thing actually work.",
+  now_label: "Now",
+  now_value: "Full-Stack · AI at Invent.io",
+  focus_label: "Focus",
+  focus_value: "Web apps, APIs and LLM agents on AWS",
+  base_label: "Based in",
+  base_value: "Bogotá, Colombia · UTC−5",
+  langs_label: "Languages",
+  langs_value: "Spanish (native) · English C1",
+  stat_portals: "procurement portals monitored every day",
+  stat_chapters: "tender chapters read by AI agents",
+  stat_estimates: "cost estimates delivered",
   experience: "Experience",
   stack: "Stack",
   education: "Education",
@@ -94,7 +105,7 @@ const studioEs = {
   located_l3: "Colombia",
   scroll: "Scroll",
   statement:
-    "Convierto datos dispersos en sistemas que se usan a diario: análisis, automatización de informes, modelos de IA, aplicaciones — y el diseño que los sostiene.",
+    "Construyo software de punta a punta —aplicaciones web, APIs y sistemas en la nube— y le pongo IA a trabajar adentro para que el trabajo manual desaparezca.",
   about_short:
     "Desarrollador full-stack especializado en IA: construyo el producto completo y pongo a trabajar modelos de lenguaje dentro de él. Me importa que los sistemas aguanten después del lanzamiento, no que se vean bien en una diapositiva.",
   about_link: "Sobre mí",
@@ -121,7 +132,18 @@ const studioEs = {
 
   about_title: "Acerca",
   about_lede:
-    "Soy desarrollador, de Colombia. Trabajo en todo el stack y me gusta la parte del oficio que nadie publica: que la cosa funcione de verdad.",
+    "Soy desarrollador full-stack, de Colombia, especializado en IA. Me gusta la parte del oficio que nadie publica: que la cosa funcione de verdad.",
+  now_label: "Ahora",
+  now_value: "Full-Stack · IA en Invent.io",
+  focus_label: "Enfoque",
+  focus_value: "Apps web, APIs y agentes con LLMs sobre AWS",
+  base_label: "Base",
+  base_value: "Bogotá, Colombia · UTC−5",
+  langs_label: "Idiomas",
+  langs_value: "Español nativo · Inglés C1",
+  stat_portals: "portales de contratación monitoreados a diario",
+  stat_chapters: "capítulos de pliegos leídos por agentes de IA",
+  stat_estimates: "estimaciones de costos entregadas",
   experience: "Experiencia",
   stack: "Stack",
   education: "Educación",

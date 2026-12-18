@@ -55,19 +55,12 @@ const Avatar = styled.span`
   flex-shrink: 0;
   will-change: transform, opacity;
 
+  /* El avatar ya viene recortado en cuadrado y centrado en el rostro */
   img {
-    position: absolute;
-    /* El rostro está al 63% del ancho y al 27% del alto del recorte. Con el
-       borde superior izquierdo en el centro del disco, ese mismo par movido en
-       negativo lo deja centrado — sea cual sea el zoom de abajo. */
-    left: 50%;
-    top: 50%;
-    width: 155%;
-    /* La regla global "img { max-width: 100% }" de index.css recortaria el
-       zoom a 100% del disco y dejaria el encuadre a medias. */
-    max-width: none;
-    height: auto;
-    transform: translate(-63%, -27%);
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
 `;
 

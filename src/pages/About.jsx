@@ -5,6 +5,7 @@ import { experiences, education, frameworks } from "../data/constants";
 import { RevealText, RevealBlock } from "../components/studio/Reveal";
 import HeroPortrait from "../images/juan-hero.webp";
 import { Page, Shell, PageHead, PageTitle } from "../components/studio/Layout";
+import AboutIntro from "../components/studio/AboutIntro";
 
 const Lede = styled.div`
   font-size: clamp(1.4rem, 2.6vw, 2.2rem);
@@ -18,29 +19,6 @@ const Lede = styled.div`
   }
 `;
 
-const Portrait = styled.div`
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  margin-bottom: var(--section);
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  background: linear-gradient(180deg, #6f767f 0%, #7b828a 55%, #848b93 100%);
-
-  img {
-    height: 100%;
-    width: auto;
-    max-width: none;
-    object-fit: cover;
-    object-position: center top;
-    filter: grayscale(1) contrast(1.04);
-  }
-
-  @media (max-width: 720px) {
-    aspect-ratio: 4 / 3;
-  }
-`;
 
 // ─── Secciones en dos columnas: etiqueta a la izquierda, contenido a la derecha ───
 const Section = styled.section`
@@ -185,9 +163,20 @@ const About = () => {
         </PageHead>
 
         <RevealBlock>
-          <Portrait>
-            <img src={HeroPortrait} alt="Juan Andrés Rojas" />
-          </Portrait>
+          <AboutIntro
+            photo={HeroPortrait}
+            facts={[
+              { label: translate("studio.now_label"), value: translate("studio.now_value") },
+              { label: translate("studio.focus_label"), value: translate("studio.focus_value") },
+              { label: translate("studio.base_label"), value: translate("studio.base_value") },
+              { label: translate("studio.langs_label"), value: translate("studio.langs_value") },
+            ]}
+            stats={[
+              { value: 11, label: translate("studio.stat_portals") },
+              { value: 280, suffix: "+", label: translate("studio.stat_chapters") },
+              { value: 13, label: translate("studio.stat_estimates") },
+            ]}
+          />
         </RevealBlock>
 
         <Section>

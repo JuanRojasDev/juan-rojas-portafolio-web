@@ -33,53 +33,25 @@ const HeroPhoto = styled.div`
   z-index: 1;
   pointer-events: none;
 
-  /* La foto es cuadrada: si sólo se fija el alto, en ventanas estrechas el
-     ancho se dispara. Se limita por los dos lados y se apoya en el suelo. */
+  /* Retrato de pecho hacia arriba con los hombros completos. Se mide por alto
+     para que el rostro quede siempre por encima de la cinta con el nombre, y
+     se apoya bajo el suelo para que nunca se vea el corte de la chaqueta. */
   img {
     position: absolute;
     left: 50%;
-    /* Retrato de pecho hacia arriba: se apoya casi en el suelo para que el
-       rostro quede por encima de la cinta con el nombre. */
-    bottom: -6vh;
+    bottom: -4vh;
     transform: translateX(-50%);
-    width: min(40vw, 72vh);
-    height: auto;
+    height: min(80vh, 62vw);
+    width: auto;
     max-width: none;
-    /* El retrato viene cortado a la altura de los hombros: se desvanecen los
-       bordes laterales para que no se vea un corte recto contra el gris. */
-    -webkit-mask-image: linear-gradient(
-      to right,
-      transparent 0%,
-      #000 16%,
-      #000 84%,
-      transparent 100%
-    );
-    mask-image: linear-gradient(
-      to right,
-      transparent 0%,
-      #000 16%,
-      #000 84%,
-      transparent 100%
-    );
   }
 
   @media (max-width: 860px) {
     img {
-      /* Encuadrada por alto y apoyada en el suelo. Midiendola por ancho, en
-         un movil la foto arrancaba al 68% de la pantalla y dejaba dos tercios
-         de gris vacio encima. */
-      width: auto;
-      /* Alto y desbordamiento resueltos para que el rostro caiga al 30% de la
-         pantalla, que es donde lo pone el referente:
-         0.77*alto + desbordamiento = 0.70*vh, con el rostro al 23% del alto. */
-      height: 100vh;
+      /* En movil el retrato desborda los lados: el rostro queda centrado
+         (la nariz esta al 50% del recorte) y por encima del nombre. */
+      height: 104vh;
       bottom: 0;
-      /* En movil el retrato es mas ancho que la pantalla: sin desvanecido */
-      -webkit-mask-image: none;
-      mask-image: none;
-      /* -54% y no -50%: la nariz esta al 54% del ancho del recorte, asi que
-         ese es el desplazamiento que deja el rostro centrado en pantalla. */
-      transform: translateX(-54%);
     }
   }
 `;
@@ -333,7 +305,7 @@ const MoreRow = styled.div`
   padding: clamp(2.5rem, 5vw, 4rem) 0 0;
 `;
 
-const HERO_NAME = " Juan Andres Rojas — ";
+const HERO_NAME = " Juan Andrés Rojas — ";
 
 const Home = () => {
   const { translate } = useLanguage();
