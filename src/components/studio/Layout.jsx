@@ -28,6 +28,11 @@ export const PageTitle = styled.h1`
   @media (max-width: 720px) {
     max-width: 100%;
   }
+
+  /* A 320px, «Licitaciones» no cabia en una linea */
+  @media (max-width: 374px) {
+    font-size: 13.4vw;
+  }
 `;
 
 export const SectionTitle = styled.h2`

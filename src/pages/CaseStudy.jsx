@@ -526,7 +526,7 @@ const CaseStudy = () => {
       </Shell>
 
       {project.flow && (
-        <TenderFlow data={project.flow} accent={project.accent} language={language} />
+        <TenderFlow data={project.flow} language={language} />
       )}
 
       {bands.map((band, i) => (

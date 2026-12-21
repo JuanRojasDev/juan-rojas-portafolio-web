@@ -273,7 +273,7 @@ export const experiences = [
     role_en: "Full-Stack Developer · AI & Automation",
     company: "Invent.io S.A.S.",
     date: "Feb 2026 - Actualidad",
-    desc: "• Plataforma que monitorea 11 portales de contratación a diario (Python en AWS Lambda, Playwright, DynamoDB, alertas en Slack). Pipeline multiagente que lee pliegos y estima costos: más de 280 capítulos leídos y 13 estimaciones entregadas. Preselección de hojas de vida con la API de Claude y sistemas serverless en TypeScript con AWS CDK.",
+    desc: "• Plataforma que consulta 10 portales de contratación en su búsqueda principal (Python en AWS Lambda, Playwright, DynamoDB, alertas en Slack). Pipeline multiagente que lee pliegos y prepara el costo: 69 capítulos en 3 min 49 s en una ejecución de noviembre de 2026. Preselección de hojas de vida con la API de Claude y sistemas serverless en TypeScript con AWS CDK.",
     skills: [
       "TypeScript",
       "Node.js",

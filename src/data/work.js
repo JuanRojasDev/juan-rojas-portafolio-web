@@ -39,16 +39,16 @@ import ganappiPlataforma from "../images/work/ganappi-plataforma.jpg";
 
 export const work = [
   {
-    // Las cifras salen de la hoja de vida de Juan. El ejemplo es ficticio: no
-    // usa pliegos ni nombres de clientes.
+    // Cifras al 21 de diciembre de 2026, tomadas de DynamoDB y del historial de
+    // Make. El mensaje de Slack es de un proceso publico ya cerrado.
     slug: "licitaciones-ia",
     title: "Licitaciones con IA",
     title_en: "AI for public tenders",
     subtitle: { es: "Agentes que leen pliegos y estiman costos", en: "Agents that read tenders and estimate costs" },
     role: { es: "Diseño del flujo, backend & IA", en: "Pipeline design, backend & AI" },
     highlight: {
-      es: "Más de 280 capítulos leídos por agentes, con la cita de cada dato",
-      en: "280+ chapters read by agents, with a quote behind every fact",
+      es: "69 capítulos leídos y un costo armado en 3 min 49 s",
+      en: "69 chapters read and a cost drafted in 3 min 49 s",
     },
     credits: { es: "Invent.io", en: "Invent.io" },
     location: "Bogotá, Colombia",
@@ -56,85 +56,129 @@ export const work = [
     accent: "#3246B8",
     liveUrl: "",
     repoUrl: "",
-    stack: ["Python", "AWS Lambda", "DynamoDB", "Make AI Agents", "GPT", "Qwen & Llama", "Tesseract OCR", "Playwright", "Slack"],
+    stack: ["Python", "AWS Lambda", "DynamoDB", "S3", "Make AI Agents", "GPT", "Qwen & Llama", "Tesseract OCR", "Playwright", "Next.js", "Slack"],
     categories: ["ml"],
     featured: true,
     intro: {
-      es: "Un flujo de agentes de IA que lee pliegos de licitación capítulo por capítulo y estima cuánto cuesta ejecutar el proyecto.",
-      en: "A flow of AI agents that reads public tenders chapter by chapter and estimates what the project costs to deliver.",
+      es: "Un sistema que busca oportunidades en diez portales, las lleva a Slack, lee los pliegos y prepara el costo. El equipo decide en cada paso.",
+      en: "A system that finds opportunities on ten portals, brings them to Slack, reads the tenders and drafts the cost. The team decides at every step.",
     },
     body: {
       es: [
-        "Lo que define el costo de una licitación está repartido por todo el pliego: el personal que exigen, los plazos, los ensayos, los viajes. Antes de decidir si vale la pena ofertar, alguien tiene que leerlo completo.",
-        "Diseñé un flujo de varios agentes que hace esa lectura. Los lectores revisan un capítulo cada uno y entregan los hechos que afectan el costo en JSON, con la cita literal del pliego. Otro agente los reúne y arma el costo de producción. Usan modelos GPT en Make y los coordino desde AWS Lambda con Python.",
-        "También construí dos piezas que trabajan sobre las mismas licitaciones: los scrapers que revisan 11 portales de contratación a diario, y un analizador que lee los PDF, incluso escaneados, y compara cada requisito con la experiencia registrada de la empresa. Si el modelo principal falla, responde otro de respaldo.",
+        "Las oportunidades están repartidas en muchos portales. Cada una trae un pliego largo, requisitos distintos y una fecha de cierre. El equipo necesitaba saber pronto cuáles valían la pena.",
+        "Diseñé un flujo que busca en diez portales, lleva lo nuevo a Slack, lee los pliegos y prepara el costo de producción. Un agente lee cada capítulo, hasta cinco a la vez, y otro reúne los hechos y arma el cuadro. Si un capítulo falla, los demás siguen.",
+        "La IA lee, resume y propone. Las personas eligen, revisan y presentan la oferta.",
       ],
       en: [
-        "What drives the cost of a public tender is spread across the whole document: the staff it requires, the deadlines, the lab tests, the travel. Before deciding whether to bid, someone has to read all of it.",
-        "I designed a flow of several agents that does that reading. Each reader takes one chapter and returns the facts that affect cost as JSON, with the literal quote from the tender. Another agent brings them together into the production cost. They run on GPT models in Make, and I orchestrate them from AWS Lambda with Python.",
-        "I also built two pieces that work on the same tenders: the scrapers that check 11 procurement portals every day, and an analyzer that reads the PDFs, scanned ones included, and compares each requirement with the company's registered experience. If the main model fails, a fallback model answers.",
+        "Opportunities are spread across many portals. Each one comes with a long document, its own requirements and a closing date. The team needed to know early which ones were worth it.",
+        "I designed a flow that searches ten portals, brings what is new to Slack, reads the tenders and drafts the production cost. One agent reads each chapter, up to five at a time, and another gathers the facts and builds the table. If a chapter fails, the rest carry on.",
+        "The AI reads, summarizes and proposes. People choose, review and submit the bid.",
       ],
     },
     flow: {
       es: {
+        labels: { zoom: "Ampliar", close: "Cerrar" },
         figures: [
-          { value: "11", label: "portales revisados a diario" },
-          { value: "280+", label: "capítulos leídos por agentes" },
-          { value: "13", label: "estimaciones de costo entregadas" },
+          { value: "59.713", label: "oportunidades registradas" },
+          { value: "10", label: "portales en la búsqueda principal" },
+          { value: "69", label: "capítulos leídos en 3 min 49 s" },
         ],
-        title: "Del portal al costo del proyecto",
+        figuresNote: "Datos al 21 de diciembre de 2026. La lectura es de una ejecución del 26 de noviembre, y el tiempo incluye armar el borrador del costo, que queda listo para que una persona lo revise.",
+        title: "Del portal a la oferta",
         steps: [
-          { name: "Encontrar", text: "Los scrapers revisan los portales, guardan cada licitación en un mismo formato y avisan al equipo en Slack." },
-          { name: "Leer", text: "Cada capítulo del pliego va a un agente lector, que busca solo lo que afecta el costo." },
-          { name: "Citar", text: "Cada dato vuelve con la frase exacta del pliego, para que cualquiera pueda comprobarlo." },
-          { name: "Estimar", text: "Un agente consolidador reúne los datos de todos los capítulos y arma el costo de producción." },
+          {
+            name: "Encontrar",
+            text: "A las 6:00 a. m. el sistema consulta los portales y guarda lo nuevo en una sola base. Si un portal falla, sigue con los demás.",
+          },
+          {
+            name: "Decidir en Slack",
+            text: "A las 8:00 a. m. las oportunidades llegan a Slack. El equipo reacciona al mensaje y el sistema hace el resto.",
+            message: {
+              fields: [
+                ["Portal", "SECOP"],
+                ["Entidad", "Gobernación Norte de Santander"],
+                ["Título", "Reforestación y aislamiento (Fase de Selección)"],
+                ["Referencia", "LP-SMARNS-03227-2026"],
+                ["Cuantía", "2.699.877.551 COP"],
+                ["Termina", "08-Oct-2026 08:00"],
+              ],
+              reactions: ["👍 Abre el estudio, crea la carpeta y agenda el cierre", "❌ La descarta"],
+              note: "Recreación a partir de un mensaje real, de un proceso público que ya cerró.",
+            },
+          },
+          {
+            name: "Leer el pliego",
+            text: "Los agentes extraen la experiencia exigida, los indicadores financieros y los entregables. Cuando el documento no trae un dato, lo dicen.",
+            quote: {
+              text: "«…basándome en la información disponible en esta página, no es posible extraer: 1. Número mínimo o máximo de proyectos o referencias a presentar.»",
+              note: "Respuesta real del agente, 18 de diciembre de 2026. Solo tenía el aviso, no el pliego.",
+            },
+          },
+          {
+            name: "Comprobar si cumple",
+            text: "Otro agente compara cada requisito con la experiencia registrada de la empresa. También propone candidatos para cada cargo, que una persona verifica.",
+          },
+          {
+            name: "Calcular el costo",
+            text: "Los agentes arman el primer cuadro, pero la IA no hace las cuentas finales: el sistema recalcula cada total con fórmulas y muestra de dónde salió cada cifra.",
+          },
+          {
+            name: "Preparar la oferta",
+            text: "El sistema no presenta ofertas. El equipo revisa el costo, reúne los soportes, conforma consorcios, responde observaciones y firma.",
+          },
         ],
-        example: {
-          sourceTitle: "Lo que dice el pliego",
-          before: "El contratista dispondrá del equipo mínimo de trabajo.",
-          quote: "Se requieren dos (2) ingenieros de campo con dedicación del 100 % durante cuatro (4) meses.",
-          after: "Las hojas de vida se entregarán antes del acta de inicio.",
-          outputTitle: "Lo que entrega el agente",
-          output: `{
-  "tipo": "personal",
-  "cargo": "Ingeniero de campo",
-  "cantidad": 2,
-  "dedicacion": 1.0,
-  "meses": 4,
-  "cita": "Se requieren dos (2) ingenieros de campo con dedicación del 100 % durante cuatro (4) meses."
-}`,
-          note: "Ejemplo ilustrativo con datos ficticios.",
-        },
       },
       en: {
+        labels: { zoom: "Enlarge", close: "Close" },
         figures: [
-          { value: "11", label: "portals checked every day" },
-          { value: "280+", label: "chapters read by agents" },
-          { value: "13", label: "cost estimates delivered" },
+          { value: "59,713", label: "opportunities recorded" },
+          { value: "10", label: "portals in the main search" },
+          { value: "69", label: "chapters read in 3 min 49 s" },
         ],
-        title: "From the portal to the project cost",
+        figuresNote: "Data as of December 21, 2026. The reading is from a single run on November 26, and the time includes drafting the cost, which is then ready for a person to review.",
+        title: "From the portal to the bid",
         steps: [
-          { name: "Find", text: "The scrapers check the portals, save every tender in one format and alert the team on Slack." },
-          { name: "Read", text: "Each chapter goes to a reader agent, which looks only for what affects the cost." },
-          { name: "Quote", text: "Every fact comes back with the exact sentence from the tender, so anyone can check it." },
-          { name: "Estimate", text: "A consolidator agent brings together the facts from every chapter and builds the production cost." },
+          {
+            name: "Find",
+            text: "At 6:00 a.m. the system checks the portals and saves what is new in a single database. If one portal fails, it carries on with the rest.",
+          },
+          {
+            name: "Decide in Slack",
+            text: "At 8:00 a.m. the opportunities reach Slack. The team reacts to the message and the system does the rest.",
+            message: {
+              fields: [
+                ["Portal", "SECOP"],
+                ["Entity", "Gobernación Norte de Santander"],
+                ["Title", "Reforestation and fencing (Selection phase)"],
+                ["Reference", "LP-SMARNS-03227-2026"],
+                ["Amount", "COP 2,699,877,551"],
+                ["Closes", "08-Oct-2026 08:00"],
+              ],
+              reactions: ["👍 Opens the study, creates the folder and schedules the closing date", "❌ Discards it"],
+              note: "Recreated from a real message, translated, about a public process that has already closed.",
+            },
+          },
+          {
+            name: "Read the tender",
+            text: "The agents extract the required experience, the financial indicators and the deliverables. When the document lacks a fact, they say so.",
+            quote: {
+              text: "“…based on the information available on this page, it is not possible to extract: 1. Minimum or maximum number of projects or references to submit.”",
+              note: "Real answer from the agent, translated, December 18, 2026. It only had the notice, not the full tender.",
+            },
+          },
+          {
+            name: "Check the fit",
+            text: "Another agent compares each requirement with the company's registered experience. It also suggests candidates for each role, and a person verifies them.",
+          },
+          {
+            name: "Work out the cost",
+            text: "The agents build the first table, but the AI does not do the final math: the system recalculates every total with formulas and shows where each figure came from.",
+          },
+          {
+            name: "Prepare the bid",
+            text: "The system does not submit bids. The team reviews the cost, gathers the documents, forms consortia, answers comments and signs.",
+          },
         ],
-        example: {
-          sourceTitle: "What the tender says",
-          before: "The contractor shall provide the minimum work team.",
-          quote: "Two (2) field engineers are required at 100% dedication for four (4) months.",
-          after: "CVs must be submitted before the start date.",
-          outputTitle: "What the agent returns",
-          output: `{
-  "type": "staff",
-  "role": "Field engineer",
-  "quantity": 2,
-  "dedication": 1.0,
-  "months": 4,
-  "quote": "Two (2) field engineers are required at 100% dedication for four (4) months."
-}`,
-          note: "Illustrative example with made-up data.",
-        },
       },
     },
     gallery: [
