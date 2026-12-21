@@ -44,6 +44,17 @@ const Card = styled.div`
   }
 `;
 
+/* Columna de datos: ocupa el alto de la foto. El boton queda arriba, alineado
+   con el borde superior de la foto, y los datos y cifras abajo, alineados con
+   su borde inferior. */
+const Side = styled.div`
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.5rem;
+`;
+
 const Facts = styled.dl`
   margin: 0;
   display: grid;
@@ -139,7 +150,7 @@ const CountUp = ({ value, suffix = "" }) => {
   );
 };
 
-const AboutIntro = ({ photo, facts, stats }) => {
+const AboutIntro = ({ photo, facts, stats, action }) => {
   const cardRef = useRef(null);
 
   useLayoutEffect(() => {
@@ -166,24 +177,27 @@ const AboutIntro = ({ photo, facts, stats }) => {
       <Card ref={cardRef}>
         <img src={photo} alt="Juan Andrés Rojas" />
       </Card>
-      <div>
-        <Facts>
-          {facts.map((f) => (
-            <React.Fragment key={f.label}>
-              <dt>{f.label}</dt>
-              <dd>{f.value}</dd>
-            </React.Fragment>
-          ))}
-        </Facts>
-        <Stats>
-          {stats.map((s) => (
-            <li key={s.label}>
-              <CountUp value={s.value} suffix={s.suffix} />
-              <span>{s.label}</span>
-            </li>
-          ))}
-        </Stats>
-      </div>
+      <Side>
+        {action ? <div>{action}</div> : null}
+        <div>
+          <Facts>
+            {facts.map((f) => (
+              <React.Fragment key={f.label}>
+                <dt>{f.label}</dt>
+                <dd>{f.value}</dd>
+              </React.Fragment>
+            ))}
+          </Facts>
+          <Stats>
+            {stats.map((s) => (
+              <li key={s.label}>
+                <CountUp value={s.value} suffix={s.suffix} />
+                <span>{s.label}</span>
+              </li>
+            ))}
+          </Stats>
+        </div>
+      </Side>
     </Grid>
   );
 };

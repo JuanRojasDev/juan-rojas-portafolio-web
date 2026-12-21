@@ -116,3 +116,16 @@ export const ArrowUpRight = ({ size = 14, strokeWidth = 1.35, ...props }) => (
     />
   </svg>
 );
+
+/** Flecha de descarga: mismo trazo fino que la flecha del hero. */
+export const DownloadIcon = ({ size = 20, strokeWidth = 1.5, ...props }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true" {...props}>
+    <path
+      d="M12 4v11M7 10.5l5 5 5-5M5 19.5h14"
+      stroke="currentColor"
+      strokeWidth={strokeWidth}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+    />
+  </svg>
+);

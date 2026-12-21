@@ -5,10 +5,11 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useLanguage } from "../context/LanguageContext";
 import { featuredWork } from "../data/work";
+import { Bio } from "../data/constants";
 import { RevealText, RevealBlock } from "../components/studio/Reveal";
 import WorkList from "../components/studio/WorkList";
 import Pill from "../components/studio/Pill";
-import { ArrowDownRight, GlobeIcon } from "../components/studio/Icons";
+import { ArrowDownRight, DownloadIcon, GlobeIcon } from "../components/studio/Icons";
 import HeroPortrait from "../images/juan-hero-home.webp";
 import { Page, Shell, LabelRow } from "../components/studio/Layout";
 
@@ -124,6 +125,66 @@ const Role = styled.div`
 /* Tercera linea del rol. Ya no se aclara: con opacidad bajaba a 2.6:1 */
 const RoleAccent = styled.span``;
 
+/* Boton de hoja de vida bajo el rol: fondo oscuro como la pastilla de la
+   ubicacion (blanco sobre #1C1D20 da 16:1; sobre el gris solo 3.2:1). */
+const CvButton = styled.a`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  height: 52px;
+  margin-top: 1.4rem;
+  padding: 0 1.15rem 0 1.4rem;
+  border-radius: 26px;
+  background: var(--ink);
+  color: var(--paper-on-ink);
+  font-size: 1rem;
+  font-weight: 450;
+  line-height: 1;
+  white-space: nowrap;
+  transition: background-color 0.3s ease, transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+
+  svg {
+    flex-shrink: 0;
+    transition: transform 0.3s cubic-bezier(0.23, 1, 0.32, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      background: #2e3034;
+    }
+
+    &:hover svg {
+      transform: translateY(2px);
+    }
+  }
+
+  &:active {
+    transform: scale(0.97);
+  }
+
+  &:focus-visible {
+    outline: 2px solid #ffffff;
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &,
+    svg {
+      transition: background-color 0.3s ease;
+    }
+
+    &:active,
+    &:hover svg {
+      transform: none;
+    }
+  }
+
+  @media (max-width: 860px) {
+    height: 46px;
+    margin-top: 1rem;
+  }
+`;
+
 /* Titulo de la pagina para lectores de pantalla y buscadores; el nombre
    visible es la cinta animada. */
 const PageTitle = styled.h1`
@@ -154,7 +215,8 @@ const Arrow = styled.div`
   @media (max-width: 860px) {
     left: var(--gap-padding);
     top: auto;
-    bottom: 19vh;
+    /* sube lo que mide el boton de hoja de vida bajo el rol */
+    bottom: calc(19vh + 62px);
 
     svg {
       width: 22px;
@@ -322,7 +384,7 @@ const MoreRow = styled.div`
 const HERO_NAME = " Juan Andrés Rojas — ";
 
 const Home = () => {
-  const { translate } = useLanguage();
+  const { language, translate } = useLanguage();
   const firstText = useRef(null);
   const secondText = useRef(null);
   const sliderRef = useRef(null);
@@ -398,6 +460,15 @@ const Home = () => {
           {translate("studio.hero_line_2")}
           <br />
           <RoleAccent>{translate("studio.hero_line_3")}</RoleAccent>
+          <br />
+          <CvButton
+            href={language === "en" ? Bio.resume_en : Bio.resume}
+            download
+            aria-label={translate("studio.cv_download")}
+          >
+            {translate("studio.cv_hero")}
+            <DownloadIcon size={20} />
+          </CvButton>
         </Role>
 
         <LocationPill>

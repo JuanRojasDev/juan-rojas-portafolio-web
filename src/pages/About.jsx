@@ -147,10 +147,6 @@ const StackGroup = styled.div`
   }
 `;
 
-const CvRow = styled.div`
-  margin: clamp(2rem, 4vw, 3rem) 0 clamp(3rem, 7vw, 5.5rem);
-`;
-
 const About = () => {
   const { language, translate } = useLanguage();
   const cvHref = language === "en" ? Bio.resume_en : Bio.resume;
@@ -183,12 +179,12 @@ const About = () => {
               { value: 7, suffix: "+", label: translate("studio.stat_ai") },
               { value: 2, suffix: "+", label: translate("studio.stat_apps") },
             ]}
+            action={
+              <Pill href={cvHref} download>
+                {translate("studio.cv_download")}
+              </Pill>
+            }
           />
-          <CvRow>
-            <Pill href={cvHref} download>
-              {translate("studio.cv_download")}
-            </Pill>
-          </CvRow>
         </RevealBlock>
 
         <Section>
