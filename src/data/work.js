@@ -10,6 +10,10 @@ import ecoreservasShot from "../images/work/ecoreservas.jpg";
 import ecoreservasMobile from "../images/work/ecoreservas-mobile.jpg";
 import epmShot from "../images/work/geovisor-epm.jpg";
 import cascajalShot from "../images/work/cascajal.jpg";
+import manglarPortada from "../images/work/manglar-portada.jpg";
+import manglarVisor from "../images/work/manglar-visor.jpg";
+import manglarGestion from "../images/work/manglar-gestion.jpg";
+import manglarReporte from "../images/work/manglar-reporte.jpg";
 import epmMobile from "../images/work/geovisor-epm-mobile.jpg";
 import triharShot from "../images/work/trihar.jpg";
 import triharMobile from "../images/work/trihar-mobile.jpg";
@@ -31,7 +35,7 @@ import ganappiBusiness from "../images/work/ganappi-business.jpg";
 
 export const work = [
   {
-    // Repositorio privado de la entidad: sin enlace publico ni capturas por ahora.
+    // Repositorio privado de la entidad; el enlace es el sitio de pruebas (demo).
     slug: "manglar",
     title: "El manglar del Atlántico",
     subtitle: { es: "Plataforma geoespacial del manglar", en: "Mangrove geospatial platform" },
@@ -44,7 +48,7 @@ export const work = [
     location: "Atlántico, Colombia",
     year: "2026",
     accent: "#2F6B4F",
-    liveUrl: "",
+    liveUrl: "https://d3588428c9qnsl.cloudfront.net/",
     repoUrl: "",
     stack: ["PostgreSQL + PostGIS", "GeoServer", "FastAPI", "OpenLayers", "Earth Engine", "PWA"],
     categories: ["web"],
@@ -65,7 +69,22 @@ export const work = [
         "Land cover comes from Sentinel-2 mosaics for 2021 to 2026 processed in Google Earth Engine. Everything runs natively on the agency's own server, with no containers or paid services, versioned deployments and automated tests.",
       ],
     },
-    gallery: [],
+    gallery: [
+      { src: manglarPortada, alt: "Portada de la plataforma El manglar del Atlántico", hero: true },
+      {
+        bg: "light",
+        items: [
+          { src: manglarVisor, alt: "Mapa del manglar con capas, mapa base y herramientas", device: "browser" },
+        ],
+      },
+      {
+        bg: "accent",
+        items: [
+          { src: manglarGestion, alt: "Revisión de los reportes comunitarios", device: "laptop" },
+          { src: manglarReporte, alt: "Formulario para reportar un hallazgo desde el celular", device: "phone" },
+        ],
+      },
+    ],
   },
   {
     slug: "aitec",
