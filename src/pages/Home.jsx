@@ -41,7 +41,9 @@ const HeroPhoto = styled.div`
     left: 50%;
     bottom: -4vh;
     transform: translateX(-50%);
-    height: min(80vh, 62vw);
+    /* Un poco mas grande en desktop; el archivo mide 1430px de alto, a 92vh se muestra
+       a unos 830px: nitido en pantallas normales y con escala de hasta 1,7x. */
+    height: min(92vh, 72vw);
     width: auto;
     max-width: none;
   }
