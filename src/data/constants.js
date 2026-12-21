@@ -9,8 +9,9 @@ export const Bio = {
   description:
     "I am a motivated and versatile person, always ready to face new challenges. Passionate about learning, I am dedicated to delivering high-quality results. I possess a positive attitude and a growth mindset, which constantly drives me to improve and develop both personally and professionally.",
   github: "https://github.com/JuanRojasDev",
-  resume: "https://drive.google.com/file/d/171_sTgnxImwGVgEDIaILz0B0mko0e9YQ/view?usp=sharing",
-  resume_en: "https://drive.google.com/file/d/1CiLBtWyJ9Rxx-1AUw_R3hRajIYIoDDKM/view?usp=sharing",
+  // Hojas de vida publicas, sin telefono (public/).
+  resume: "/HV_Juan_Andres_Rojas.pdf",
+  resume_en: "/CV_Juan_Andres_Rojas_EN.pdf",
   linkedin: "https://www.linkedin.com/in/juan-andres-rojas/",
   gmail: "https://mail.google.com/mail/u/0/?tab=rm&ogbl#inbox?compose=DXDwSWxClxbMhjMTtxqgXlxCSLBWRlZKgdDqMKnqvBqbQlWzpthjTBZqRBmwLrnrnrGQctQFGjHFJcrkxCRcWNpcHBQBRBjzbDqgRkTsMJQvtfpWKxcvVjHL",
 };
@@ -316,10 +317,26 @@ export const experiences = [
   },
   {
     id: 3,
+    img: "",
+    role: "Desarrollador Full-Stack",
+    company: "Amicomunidad (Aktua)",
+    date: "Feb 2024 - May 2024",
+    desc: "• PWA con Python (Flask y FastAPI), PostgreSQL con SQLAlchemy, autenticación JWT y despliegue con Docker.",
+    skills: [
+      "Python",
+      "FastAPI",
+      "Flask",
+      "PostgreSQL",
+      "Docker",
+      "JWT",
+    ],
+  },
+  {
+    id: 4,
     img: "https://pbs.twimg.com/media/GLd1l9lWAAETep2?format=png&name=small",
     role: "Desarrollador Fullstack",
     company: "Snake Meta",
-    date: "10 Nov 2023 - 25 Nov 2024",
+    date: "Nov 2023 - Nov 2024",
     desc: "• Experiencias de usuario mejoradas utilizando Flutter y Hive. Construí la autenticacion utilizando JWT con una interacción perfecta de las API REST utilizando FastAPI optimizado con Python y Flask. Con el Código se exporto a Android e IOS, actualizado con nuevas dependencias e integrando SQLAlchemy con SQLite para la base de datos. Se implemento Georeferenciacion con la API de Google Maps",
     skills: [
       "Python",
@@ -333,27 +350,11 @@ export const experiences = [
     ],
   },
   {
-    id: 4,
-    img: "",
-    role: "Desarrollador Full-Stack",
-    company: "Amicomunidad (Aktua)",
-    date: "Feb 2024 - Jun 2024",
-    desc: "• PWA con Python (Flask y FastAPI), PostgreSQL con SQLAlchemy, autenticación JWT y despliegue con Docker.",
-    skills: [
-      "Python",
-      "FastAPI",
-      "Flask",
-      "PostgreSQL",
-      "Docker",
-      "JWT",
-    ],
-  },
-  {
     id: 5,
     img: "",
     role: "Desarrollador web",
     company: "Innova Hogar TV",
-    date: "Feb 2021 - Dic 2021",
+    date: "Feb 2023 - Dic 2023",
     desc: "• Sitio de comercio electrónico con React y una API web en C# y .NET desplegada en Railway.",
     skills: [
       "React",

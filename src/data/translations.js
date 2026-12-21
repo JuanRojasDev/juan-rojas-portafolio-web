@@ -12,6 +12,8 @@ const studioEn = {
   menu_label: "Menu",
   close: "Close menu",
   socials: "Socials",
+  cv_download: "Download my CV (PDF)",
+  cv_short: "CV (PDF)",
   navigation: "Navigation",
   language: "Language",
   get_in_touch: "Get in touch",
@@ -88,6 +90,8 @@ const studioEs = {
   menu_label: "Menú",
   close: "Cerrar menú",
   socials: "Redes",
+  cv_download: "Descargar mi hoja de vida (PDF)",
+  cv_short: "Hoja de vida (PDF)",
   navigation: "Navegación",
   language: "Idioma",
   get_in_touch: "Escríbeme",
@@ -597,7 +601,7 @@ export const translations = {
     experience_1: {
       role: "Desarrollador Fullstack",
       company: "Snake Meta",
-      date: "10 Nov, 2023 - 25 Nov, 2024",
+      date: "Nov 2023 - Nov 2024",
       desc: "• Mejoré la experiencia de usuario utilizando Flutter y Hive para almacenamiento local y funcionalidades offline. Implementé autenticación JWT y una integración eficiente de APIs REST utilizando FastAPI, Flask y Python. La aplicación fue exportada a Android e iOS, manteniendo dependencias actualizadas e integrando SQLAlchemy con SQLite para la gestión de bases de datos. Además, implementé georreferenciación utilizando Google Maps API.",
       skills: [
         "Python",
@@ -684,7 +688,7 @@ export const translations = {
       
     experience_1_role: "Desarrollador Fullstack",
     experience_1_company: "Snake Meta",
-    experience_1_date: "10 Nov, 2023 - 25 Nov, 2024",
+    experience_1_date: "Nov 2023 - Nov 2024",
     experience_1_desc: "• Mejoré la experiencia de usuario utilizando Flutter y Hive para funcionalidades offline y almacenamiento local. Implementé autenticación JWT e integración eficiente de APIs REST utilizando FastAPI, Flask y Python. La aplicación fue exportada a Android e iOS, manteniendo dependencias actualizadas e integrando SQLAlchemy con SQLite para la gestión de bases de datos. Además, implementé funcionalidades de geolocalización utilizando Google Maps API.",
       
     experience_2_role: "Desarrollador Móvil, Depuración y Arquitectura de Software",

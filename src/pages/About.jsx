@@ -1,7 +1,8 @@
 import React from "react";
 import styled from "styled-components";
 import { useLanguage } from "../context/LanguageContext";
-import { experiences, education, frameworks } from "../data/constants";
+import { Bio, experiences, education, frameworks } from "../data/constants";
+import Pill from "../components/studio/Pill";
 import { RevealText, RevealBlock } from "../components/studio/Reveal";
 import HeroPortrait from "../images/juan-hero-home.webp";
 import { Page, Shell, PageHead, PageTitle } from "../components/studio/Layout";
@@ -146,8 +147,13 @@ const StackGroup = styled.div`
   }
 `;
 
+const CvRow = styled.div`
+  margin-top: clamp(2rem, 4vw, 3rem);
+`;
+
 const About = () => {
-  const { translate } = useLanguage();
+  const { language, translate } = useLanguage();
+  const cvHref = language === "en" ? Bio.resume_en : Bio.resume;
 
   return (
     <Page>
@@ -178,6 +184,11 @@ const About = () => {
               { value: 2, suffix: "+", label: translate("studio.stat_apps") },
             ]}
           />
+          <CvRow>
+            <Pill href={cvHref} download>
+              {translate("studio.cv_download")}
+            </Pill>
+          </CvRow>
         </RevealBlock>
 
         <Section>

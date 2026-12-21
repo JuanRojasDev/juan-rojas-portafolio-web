@@ -43,6 +43,13 @@ const Signature = styled(Link)`
     opacity: 0.7;
   }
 
+  /* En pantallas táctiles el área tocable llega a 44px de alto sin mover
+     el diseño: el relleno crece y el margen negativo lo compensa. */
+  @media (pointer: coarse) {
+    padding-block: 10px;
+    margin-block: -10px;
+  }
+
   .copyright {
     margin-right: 0.32em;
     transition: transform 0.6s var(--ease);
@@ -381,6 +388,13 @@ const MenuInline = styled.button`
   @media (max-width: 720px) {
     display: inline-flex;
   }
+
+  /* En pantallas táctiles el área tocable llega a 44px de alto sin mover
+     el diseño: el relleno crece y el margen negativo lo compensa. */
+  @media (pointer: coarse) {
+    padding-block: 10px;
+    margin-block: -10px;
+  }
 `;
 
 /* ─── Botón hamburguesa ───
@@ -600,6 +614,16 @@ const PanelFoot = styled.div`
     &:hover::after {
       transform: scaleX(1);
       transform-origin: left;
+    }
+
+    /* Área tocable de 44px en pantallas táctiles, sin mover el diseño. */
+    @media (pointer: coarse) {
+      padding-block: 11px;
+      margin-block: -11px;
+
+      &::after {
+        bottom: 9px;
+      }
     }
   }
 `;

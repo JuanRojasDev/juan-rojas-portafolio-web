@@ -57,6 +57,13 @@ const Cell = styled.div`
       color: var(--accent-hover);
       opacity: 1;
     }
+
+    /* En pantallas táctiles cada enlace mide 44px de alto. */
+    @media (pointer: coarse) {
+      display: flex;
+      align-items: center;
+      min-height: 44px;
+    }
   }
 `;
 

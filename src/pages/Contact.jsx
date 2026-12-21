@@ -204,7 +204,7 @@ const TEMPLATE_ID = "template_24ia49x";
 const PUBLIC_KEY = "OoFydm2AoCvcBZ54F";
 
 const Contact = () => {
-  const { translate } = useLanguage();
+  const { language, translate } = useLanguage();
   const form = useRef(null);
   const magneticRef = useMagnetic({ strength: 0.45, radius: 120 });
   const [state, setState] = useState("idle");
@@ -255,6 +255,9 @@ const Contact = () => {
                 </a>
                 <a href={Bio.linkedin} target="_blank" rel="noreferrer">
                   LinkedIn <ArrowUpRight />
+                </a>
+                <a href={language === "en" ? Bio.resume_en : Bio.resume} download>
+                  {translate("studio.cv_short")} <ArrowUpRight />
                 </a>
               </div>
               <div>
