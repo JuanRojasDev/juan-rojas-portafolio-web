@@ -381,8 +381,15 @@ export const work = [
         hero: true,
       },
       {
-        src: cascajal360,
-        alt: "Cuadro del recorrido en video 360 por las calles de la isla, con caras y placas difuminadas",
+        bg: "light",
+        items: [
+          {
+            src: cascajal360,
+            alt: "Cuadro del recorrido en video 360 por las calles de la isla, con caras y placas difuminadas",
+            device: "plain",
+            ratio: "2400 / 691",
+          },
+        ],
       },
     ],
   },

@@ -524,7 +524,12 @@ const CaseStudy = () => {
           <BandInner>
             {band.items.map((item) => (
               <BandCell key={item.src} $wide={item.device !== "phone"}>
-                <DeviceFrame type={item.device} src={item.src} alt={item.alt} />
+                <DeviceFrame
+                  type={item.device}
+                  src={item.src}
+                  alt={item.alt}
+                  ratio={item.ratio}
+                />
               </BandCell>
             ))}
           </BandInner>
