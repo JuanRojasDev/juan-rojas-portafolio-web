@@ -148,7 +148,7 @@ const StackGroup = styled.div`
 `;
 
 const CvRow = styled.div`
-  margin-top: clamp(2rem, 4vw, 3rem);
+  margin: clamp(2rem, 4vw, 3rem) 0 clamp(3rem, 7vw, 5.5rem);
 `;
 
 const About = () => {
