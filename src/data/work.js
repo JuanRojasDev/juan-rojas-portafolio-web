@@ -10,6 +10,7 @@ import ecoreservasShot from "../images/work/ecoreservas.jpg";
 import ecoreservasMobile from "../images/work/ecoreservas-mobile.jpg";
 import epmShot from "../images/work/geovisor-epm.jpg";
 import cascajalShot from "../images/work/cascajal.jpg";
+import cascajal360 from "../images/work/cascajal-360.jpg";
 import epmMobile from "../images/work/geovisor-epm-mobile.jpg";
 import triharShot from "../images/work/trihar.jpg";
 import triharMobile from "../images/work/trihar-mobile.jpg";
@@ -378,6 +379,10 @@ export const work = [
         src: cascajalShot,
         alt: "Geovisor con la imagen satelital de la Isla Cascajal, en Buenaventura",
         hero: true,
+      },
+      {
+        src: cascajal360,
+        alt: "Cuadro del recorrido en video 360 por las calles de la isla, con caras y placas difuminadas",
       },
     ],
   },
