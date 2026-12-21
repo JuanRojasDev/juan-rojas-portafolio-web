@@ -173,9 +173,9 @@ const About = () => {
               { label: translate("studio.langs_label"), value: translate("studio.langs_value") },
             ]}
             stats={[
-              { value: 11, label: translate("studio.stat_portals") },
-              { value: 280, suffix: "+", label: translate("studio.stat_chapters") },
-              { value: 13, label: translate("studio.stat_estimates") },
+              { value: 3, suffix: "+", label: translate("studio.stat_years") },
+              { value: 7, suffix: "+", label: translate("studio.stat_ai") },
+              { value: 2, suffix: "+", label: translate("studio.stat_apps") },
             ]}
           />
         </RevealBlock>

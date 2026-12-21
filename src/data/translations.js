@@ -31,7 +31,7 @@ const studioEn = {
   statement:
     "I build software end to end — web apps, APIs and cloud systems — and put AI to work inside it, so the manual work disappears.",
   about_short:
-    "Today at Invent.io I run AI in production: scrapers that watch 11 procurement portals every day, and agents that have read 280+ tender chapters to estimate costs.",
+    "At Invent.io I build a bit of everything: AI agents, scrapers, serverless systems on AWS, web and mobile apps, and automations for HR, finance and sales.",
   about_link: "About me",
   recent_work: "Recent work",
   more_work: "All work",
@@ -65,9 +65,9 @@ const studioEn = {
   base_value: "Bogotá, Colombia · UTC−5",
   langs_label: "Languages",
   langs_value: "Spanish (native) · English C1",
-  stat_portals: "procurement portals monitored every day",
-  stat_chapters: "tender chapters read by AI agents",
-  stat_estimates: "cost estimates delivered",
+  stat_years: "years building software end to end",
+  stat_ai: "AI platforms integrated, from Claude to Bedrock",
+  stat_apps: "mobile apps published in app stores",
   experience: "Experience",
   stack: "Stack",
   education: "Education",
@@ -107,7 +107,7 @@ const studioEs = {
   statement:
     "Construyo software de punta a punta —aplicaciones web, APIs y sistemas en la nube— y le pongo IA a trabajar adentro para que el trabajo manual desaparezca.",
   about_short:
-    "Hoy, en Invent.io, tengo IA en producción: scrapers que vigilan 11 portales de contratación cada día y agentes que ya leyeron más de 280 capítulos de pliegos para estimar costos.",
+    "En Invent.io construyo de todo: agentes de IA, scrapers, sistemas serverless en AWS, apps web y móviles, y automatizaciones para recursos humanos, finanzas y ventas.",
   about_link: "Sobre mí",
   recent_work: "Trabajo reciente",
   more_work: "Todo el trabajo",
@@ -141,9 +141,9 @@ const studioEs = {
   base_value: "Bogotá, Colombia · hora UTC−5",
   langs_label: "Idiomas",
   langs_value: "Español nativo · Inglés C1",
-  stat_portals: "portales de contratación monitoreados a diario",
-  stat_chapters: "capítulos de pliegos leídos por agentes de IA",
-  stat_estimates: "estimaciones de costos entregadas",
+  stat_years: "años construyendo software de punta a punta",
+  stat_ai: "plataformas de IA integradas",
+  stat_apps: "apps móviles publicadas en tiendas",
   experience: "Experiencia",
   stack: "Stack",
   education: "Educación",
