@@ -9,6 +9,7 @@ import ganappiMobile from "../images/work/ganappi-mobile.jpg";
 import ecoreservasShot from "../images/work/ecoreservas.jpg";
 import ecoreservasMobile from "../images/work/ecoreservas-mobile.jpg";
 import epmShot from "../images/work/geovisor-epm.jpg";
+import cascajalShot from "../images/work/cascajal.jpg";
 import epmMobile from "../images/work/geovisor-epm-mobile.jpg";
 import triharShot from "../images/work/trihar.jpg";
 import triharMobile from "../images/work/trihar-mobile.jpg";
@@ -372,7 +373,13 @@ export const work = [
         "I built the authentication and query backend on AWS API Gateway and published the viewer on CloudFront, with layers served from GeoServer.",
       ],
     },
-    gallery: [],
+    gallery: [
+      {
+        src: cascajalShot,
+        alt: "Geovisor con la imagen satelital de la Isla Cascajal, en Buenaventura",
+        hero: true,
+      },
+    ],
   },
   {
     slug: "neerta",
