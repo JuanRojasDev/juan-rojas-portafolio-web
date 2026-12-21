@@ -1,5 +1,5 @@
 import React, { useRef, useState } from "react";
-import styled from "styled-components";
+import styled, { keyframes } from "styled-components";
 import emailjs from "@emailjs/browser";
 import { useLanguage } from "../context/LanguageContext";
 import { Bio } from "../data/constants";
@@ -167,8 +167,28 @@ const Submit = styled.button`
   }
 `;
 
+/* Momento poco frecuente (enviar un mensaje): entra subiendo 8px con un
+   ease-out fuerte. Con movimiento reducido solo aparece, sin desplazarse. */
+const statusIn = keyframes`
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+`;
+const statusFade = keyframes`
+  from {
+    opacity: 0;
+  }
+`;
+
 const Status = styled.p`
   margin-top: 1.75rem;
+  animation: ${statusIn} 420ms cubic-bezier(0.23, 1, 0.32, 1) both;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation-name: ${statusFade};
+  }
+
   font-size: var(--body);
   font-weight: 400;
   color: ${({ $error }) => ($error ? "#D14343" : "var(--ink-soft)")};

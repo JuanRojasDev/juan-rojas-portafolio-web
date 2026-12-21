@@ -25,7 +25,19 @@ const base = css`
   cursor: pointer;
   overflow: hidden;
   white-space: nowrap;
-  transition: color 0.4s var(--ease), border-color 0.4s var(--ease);
+  transition: color 0.4s var(--ease), border-color 0.4s var(--ease),
+    transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Respuesta al tocar: se hunde un poco y vuelve rapido */
+  &:active {
+    transform: scale(0.97);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:active {
+      transform: none;
+    }
+  }
 
   /* El relleno que sube: es lo que da el aire del referente */
   &::before {

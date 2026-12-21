@@ -30,6 +30,43 @@ import ganappiBusiness from "../images/work/ganappi-business.jpg";
 
 export const work = [
   {
+    // Repositorio privado de la entidad: sin enlace publico ni capturas por ahora.
+    slug: "manglar",
+    title: "El manglar del Atlántico",
+    subtitle: { es: "Plataforma geoespacial del manglar", en: "Mangrove geospatial platform" },
+    role: { es: "Desarrollo full-stack & SIG", en: "Full-stack & GIS development" },
+    highlight: {
+      es: "Visor, tablero, trámites y registro comunitario en una plataforma",
+      en: "Map viewer, dashboard, permits and community reports in one platform",
+    },
+    credits: { es: "Proyecto cliente", en: "Client project" },
+    location: "Atlántico, Colombia",
+    year: "2026",
+    accent: "#2F6B4F",
+    liveUrl: "",
+    repoUrl: "",
+    stack: ["PostgreSQL + PostGIS", "GeoServer", "FastAPI", "OpenLayers", "Earth Engine", "PWA"],
+    categories: ["web"],
+    featured: true,
+    intro: {
+      es: "La información del manglar del Atlántico en un solo lugar: cómo cambia su cobertura, los permisos para intervenirlo y lo que reporta la comunidad.",
+      en: "Everything about the Atlántico mangrove in one place: how its cover changes, the permits to intervene it and what the community reports.",
+    },
+    body: {
+      es: [
+        "Una plataforma de información geoespacial sobre el ecosistema de manglar del departamento del Atlántico, con tres flujos: coberturas y dinámica del manglar, permisos de intervención y registro comunitario de su estado.",
+        "Construí la plataforma completa: el modelo de datos en PostgreSQL con PostGIS, los servicios WMS/WFS en GeoServer, una API en FastAPI con perfiles, permisos por capa y auditoría, y las interfaces en OpenLayers y JavaScript propio: un visor con comparación de periodos, un tablero de análisis, la gestión de trámites y un formulario comunitario que funciona como app (PWA).",
+        "Las coberturas parten de mosaicos Sentinel-2 de 2021 a 2026 procesados en Google Earth Engine. Todo se instala de forma nativa en el servidor de la entidad, sin contenedores ni servicios de pago, con despliegues versionados y pruebas automáticas.",
+      ],
+      en: [
+        "A geospatial information platform for the mangrove ecosystem of the Atlántico department, with three flows: mangrove cover and its change, intervention permits, and community reports on its condition.",
+        "I built the whole platform: the PostgreSQL + PostGIS data model, WMS/WFS services on GeoServer, a FastAPI API with roles, per-layer permissions and auditing, and the interfaces in OpenLayers and plain JavaScript: a map viewer that compares periods, an analysis dashboard, permit management and a community form that works as an app (PWA).",
+        "Land cover comes from Sentinel-2 mosaics for 2021 to 2026 processed in Google Earth Engine. Everything runs natively on the agency's own server, with no containers or paid services, versioned deployments and automated tests.",
+      ],
+    },
+    gallery: [],
+  },
+  {
     slug: "aitec",
     title: "AITEC",
     subtitle: { es: "Sitio web corporativo", en: "Corporate website" },

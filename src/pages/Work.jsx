@@ -46,7 +46,18 @@ const ViewButton = styled.button`
   background: ${({ $active }) => ($active ? "var(--ink)" : "transparent")};
   color: ${({ $active }) => ($active ? "var(--paper-on-ink)" : "var(--ink)")};
   transition: background 0.4s var(--ease), color 0.4s var(--ease),
-    border-color 0.4s var(--ease);
+    border-color 0.4s var(--ease), transform 160ms cubic-bezier(0.23, 1, 0.32, 1);
+
+  /* Respuesta al tocar: se hunde un poco y vuelve rapido */
+  &:active {
+    transform: scale(0.97);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    &:active {
+      transform: none;
+    }
+  }
 
   &:hover {
     background: var(--ink);
@@ -211,7 +222,7 @@ const Work = () => {
                     )}
                   </figure>
                   <h3>{project.title}</h3>
-                  <p>{project.role[language]}</p>
+                  <p>{(project.highlight || project.role)[language]}</p>
                 </Card>
               </RevealBlock>
             ))}
