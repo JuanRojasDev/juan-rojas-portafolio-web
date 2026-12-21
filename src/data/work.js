@@ -339,31 +339,37 @@ export const work = [
   {
     slug: "cascajal",
     title: "Geovisor Cascajal",
-    subtitle: { es: "Validación con machine learning", en: "Machine learning validation" },
-    role: { es: "Machine Learning & Desarrollo", en: "Machine Learning & Development" },
+    subtitle: { es: "Geovisor de un estudio de riesgo costero", en: "Geoviewer for a coastal risk study" },
+    role: { es: "Desarrollo web & SIG", en: "Web & GIS development" },
+    highlight: {
+      es: "302 hectáreas de riesgo costero, consultables en lenguaje natural",
+      en: "302 hectares of coastal risk, searchable in plain language",
+    },
     credits: { es: "Proyecto cliente", en: "Client project" },
-    location: "Colombia",
+    location: "Buenaventura, Colombia",
     year: "2026",
     accent: "#A45A2A",
     liveUrl: "https://d3o4oqp3v0aouo.cloudfront.net/",
     repoUrl: "",
     // Acceso de demostración que Juan quiere publicar junto al proyecto
     demoCredentials: { user: "Cascajal", password: "validacion" },
-    stack: ["Machine Learning", "Python", "GIS", "AWS CloudFront"],
+    stack: ["GeoServer", "JavaScript", "SQL", "IA", "AWS API Gateway", "AWS CloudFront"],
     categories: ["ml"],
     featured: false,
     intro: {
-      es: "Un geovisor con modelos de machine learning para validar información territorial.",
-      en: "A geoviewer with machine learning models to validate territorial information.",
+      es: "Un geovisor web que pone en un solo mapa el estudio de riesgo de la Isla Cascajal, en Buenaventura, y deja consultarlo hasta en lenguaje natural.",
+      en: "A web geoviewer that puts the risk study of Cascajal Island, in Buenaventura, on a single map, and lets people query it even in plain language.",
     },
     body: {
       es: [
-        // TODO(Juan): cuéntame qué valida el modelo y sobre qué datos, para
-        // escribir este caso con el mismo nivel de detalle que los demás.
-        "El geovisor incorpora modelos de machine learning al proceso de validación de la información territorial, de modo que la revisión deja de ser puramente manual.",
+        "La Isla Cascajal tiene unas 302 hectáreas de terrenos ganados al mar y zonas de bajamar. El estudio analiza ahí tres amenazas: la licuación del suelo, el ascenso del nivel del mar y el tsunami, con cartografía de detalle levantada con LiDAR.",
+        "El geovisor reúne esa información y la catastral en un solo lugar: búsqueda por atributos, consultas en SQL y en lenguaje natural con inteligencia artificial, visor 3D, comparación de imágenes en el tiempo, fotografías 360, reportes estadísticos y exportación de mapas en PDF.",
+        "Monté el backend de autenticación y consultas sobre AWS API Gateway y publiqué el visor en CloudFront, con las capas servidas desde GeoServer.",
       ],
       en: [
-        "The geoviewer brings machine learning models into the territorial data validation process, so the review stops being purely manual.",
+        "Cascajal Island has about 302 hectares of land reclaimed from the sea and tidal flats. The study analyzes three hazards there: soil liquefaction, sea-level rise and tsunami, with detailed LiDAR mapping.",
+        "The geoviewer brings that data and the cadastral layers together: attribute search, SQL and plain-language AI queries, a 3D viewer, image comparison over time, 360° photos, statistical reports and PDF map export.",
+        "I built the authentication and query backend on AWS API Gateway and published the viewer on CloudFront, with layers served from GeoServer.",
       ],
     },
     gallery: [],
