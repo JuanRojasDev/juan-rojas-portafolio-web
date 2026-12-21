@@ -9,7 +9,7 @@ import { RevealText, RevealBlock } from "../components/studio/Reveal";
 import WorkList from "../components/studio/WorkList";
 import Pill from "../components/studio/Pill";
 import { ArrowDownRight, GlobeIcon } from "../components/studio/Icons";
-import HeroPortrait from "../images/juan-hero.webp";
+import HeroPortrait from "../images/juan-hero-home.webp";
 import { Page, Shell, LabelRow } from "../components/studio/Layout";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -48,10 +48,11 @@ const HeroPhoto = styled.div`
 
   @media (max-width: 860px) {
     img {
-      /* En movil el retrato desborda los lados: el rostro queda centrado
-         (la nariz esta al 50% del recorte) y por encima del nombre. */
-      height: 104vh;
+      /* En movil el retrato queda entero bajo el menu y el rostro centrado
+         (la nariz esta al 64% del ancho del recorte), por encima del nombre. */
+      height: 82vh;
       bottom: 0;
+      transform: translateX(-64%);
     }
   }
 `;
