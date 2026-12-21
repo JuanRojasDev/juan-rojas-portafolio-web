@@ -3,7 +3,7 @@ import styled from "styled-components";
 import { useLanguage } from "../context/LanguageContext";
 import { experiences, education, frameworks } from "../data/constants";
 import { RevealText, RevealBlock } from "../components/studio/Reveal";
-import HeroPortrait from "../images/juan-hero.webp";
+import HeroPortrait from "../images/juan-hero-home.webp";
 import { Page, Shell, PageHead, PageTitle } from "../components/studio/Layout";
 import AboutIntro from "../components/studio/AboutIntro";
 
@@ -51,7 +51,8 @@ const SectionLabel = styled.h2`
 
 const Entry = styled.div`
   display: grid;
-  grid-template-columns: auto 1fr;
+  /* Columna de fechas fija: con "auto" cada cargo empezaba en otra posicion */
+  grid-template-columns: 12rem 1fr;
   gap: clamp(1rem, 3vw, 2.5rem);
   padding: clamp(1.25rem, 2.5vw, 2rem) 0;
   border-top: 1px solid var(--rule);

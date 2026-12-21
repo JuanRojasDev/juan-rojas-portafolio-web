@@ -31,12 +31,15 @@ const Card = styled.div`
 
   img {
     position: absolute;
-    left: 50%;
+    /* Retrato vertical (1100x1430) medido por alto en una tarjeta 6:5: la foto
+       ocupa el 64.1% del ancho. La nariz esta al 64% del recorte, asi que
+       left = 50% - 0.64 x 64.1% = 8.97% la deja en el centro. Sin transform
+       horizontal, el parallax (solo vertical) no la descuadra. */
+    left: 8.97%;
     bottom: -9%;
-    width: 106%;
+    height: 100%;
+    width: auto;
     max-width: none;
-    height: auto;
-    transform: translateX(-50%);
     will-change: transform;
   }
 `;

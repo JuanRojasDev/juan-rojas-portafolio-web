@@ -49,9 +49,6 @@ export const LabelRow = styled.div`
   gap: 1.25rem;
   padding-bottom: clamp(1.1rem, 2.8vw, 1.7rem);
   
-  .label {
-    opacity: 0.85;
-  }
 `;
 
 export const DarkSection = styled.section`

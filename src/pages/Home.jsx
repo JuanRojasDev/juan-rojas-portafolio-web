@@ -106,7 +106,8 @@ const Role = styled.div`
   top: 45%;
   z-index: 20;
   color: #ffffff;
-  font-size: 2.3vw;
+  /* 24px como minimo: blanco sobre el gris (3.2:1) solo alcanza en texto grande */
+  font-size: max(24px, 2.3vw);
   font-weight: 450;
   letter-spacing: normal;
   line-height: 1.4;
@@ -116,13 +117,23 @@ const Role = styled.div`
     left: var(--gap-padding);
     top: auto;
     bottom: 6vh;
-    font-size: 5vw;
+    font-size: max(24px, 5vw);
   }
 `;
 
-/* Tercera linea del rol: el enfoque, un punto mas discreto que el titulo */
-const RoleAccent = styled.span`
-  opacity: 0.78;
+/* Tercera linea del rol. Ya no se aclara: con opacidad bajaba a 2.6:1 */
+const RoleAccent = styled.span``;
+
+/* Titulo de la pagina para lectores de pantalla y buscadores; el nombre
+   visible es la cinta animada. */
+const PageTitle = styled.h1`
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
 `;
 
 const Arrow = styled.div`
@@ -359,6 +370,11 @@ const Home = () => {
   return (
     <Page>
       <Hero>
+        <PageTitle>
+          Juan Andrés Rojas — {translate("studio.hero_line_1")} {translate("studio.hero_line_2")}{" "}
+          {translate("studio.hero_line_3")}
+        </PageTitle>
+
         <HeroPhoto>
           <img src={HeroPortrait} alt="Juan Andrés Rojas" />
         </HeroPhoto>

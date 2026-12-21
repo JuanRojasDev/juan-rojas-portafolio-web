@@ -69,8 +69,9 @@
   --paper-warm: #e9eaeb;
   --ink: #1c1d20;
   --ink-dark: #141517;
-  --ink-soft: #999d9e;
-  --ink-faint: #999d9e;
+  /* 5.07:1 sobre blanco (antes #999d9e, 2.7:1) */
+  --ink-soft: #6b6f72;
+  --ink-faint: #6b6f72;
   --rule: rgba(28, 29, 32, 0.175);
   --rule-solid: #d2d2d2;
 
@@ -96,7 +97,7 @@
   --body: 1rem;
   --body-sm: 0.875rem;
   --nav: 1rem;
-  --label: 0.648rem;
+  --label: 0.75rem; /* 12px: a 10.4px no se leia */
 
   /* El referente no aprieta el texto: todo va con tracking normal */
   --tracking-display: normal;

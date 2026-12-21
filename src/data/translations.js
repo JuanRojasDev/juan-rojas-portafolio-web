@@ -31,7 +31,7 @@ const studioEn = {
   statement:
     "I build software end to end — web apps, APIs and cloud systems — and put AI to work inside it, so the manual work disappears.",
   about_short:
-    "Full-stack developer specialized in AI: I build the whole product and put language models to work inside it. I care about systems that hold up after launch, not just demos that look good on a slide.",
+    "Today at Invent.io I run AI in production: scrapers that watch 11 procurement portals every day, and agents that have read 280+ tender chapters to estimate costs.",
   about_link: "About me",
   recent_work: "Recent work",
   more_work: "All work",
@@ -107,7 +107,7 @@ const studioEs = {
   statement:
     "Construyo software de punta a punta —aplicaciones web, APIs y sistemas en la nube— y le pongo IA a trabajar adentro para que el trabajo manual desaparezca.",
   about_short:
-    "Desarrollador full-stack especializado en IA: construyo el producto completo y pongo a trabajar modelos de lenguaje dentro de él. Me importa que los sistemas aguanten después del lanzamiento, no que se vean bien en una diapositiva.",
+    "Hoy, en Invent.io, tengo IA en producción: scrapers que vigilan 11 portales de contratación cada día y agentes que ya leyeron más de 280 capítulos de pliegos para estimar costos.",
   about_link: "Sobre mí",
   recent_work: "Trabajo reciente",
   more_work: "Todo el trabajo",

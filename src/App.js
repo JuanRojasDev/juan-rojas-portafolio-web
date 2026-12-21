@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from "react";
+import React, { useCallback, useEffect, useRef, useState } from "react";
 import { BrowserRouter, Routes, Route, useLocation } from "react-router-dom";
 import { AnimatePresence, motion } from "framer-motion";
 import styled from "styled-components";
@@ -141,10 +141,19 @@ const Shell = () => {
   );
 };
 
-function App() {
-  const [loaded, setLoaded] = useState(false);
+// El saludo de entrada se muestra cada vez que se llega por el inicio. Quien
+// abre un proyecto o "Acerca" desde un enlace lo ve de inmediato, sin saludo.
+const shouldShowIntro = () => {
+  try {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
+  } catch {}
+  return window.location.pathname === "/";
+};
 
-  const finishIntro = () => setLoaded(true);
+function App() {
+  const [loaded, setLoaded] = useState(() => !shouldShowIntro());
+
+  const finishIntro = useCallback(() => setLoaded(true), []);
 
   return (
     <BrowserRouter>

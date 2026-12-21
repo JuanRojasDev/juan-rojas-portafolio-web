@@ -56,8 +56,7 @@ const Name = styled.h3`
 const Role = styled.span`
   font-size: var(--body);
   font-weight: 400;
-  color: var(--ink);
-  opacity: 0.6;
+  color: var(--ink-soft);
   letter-spacing: var(--tracking-body);
   line-height: 1.4;
 
@@ -222,7 +221,7 @@ const WorkList = ({ items }) => {
             onMouseEnter={() => handleEnter(i)}
           >
             <Name>{project.title}</Name>
-            <Role>{project.role[language]}</Role>
+            <Role>{(project.highlight || project.role)[language]}</Role>
             <Year>{project.year}</Year>
           </Row>
         </RevealBlock>
