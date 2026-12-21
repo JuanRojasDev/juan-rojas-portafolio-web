@@ -26,6 +26,14 @@ const Hero = styled.section`
   overflow: hidden;
   /* El gris del fondo del propio retrato */
   background: #8e9194;
+
+  /* Altura comun del rol y la pastilla: 45%, salvo en ventanas bajas, donde
+     suben juntos para que el boton no caiga sobre el nombre.
+     17vw = nombre con su margen; 9.7vw/101px = tres lineas del rol; 100px = boton. */
+  --hero-line: max(
+    6.5rem,
+    min(45%, calc(100% - 17vw - max(101px, 9.7vw) - 100px))
+  );
 `;
 
 const HeroPhoto = styled.div`
@@ -73,7 +81,9 @@ const SliderContainer = styled.div`
   /* En movil el nombre va por encima del rol y la ubicacion, como en el
      referente; abajo del todo quedaba pegado al borde. */
   @media (max-width: 860px) {
-    bottom: 28vh;
+    /* Encima de la flecha, el rol (21vw = sus tres lineas) y el boton: en
+       pantallas bajas el nombre sube con ellos en vez de pisarlos. */
+    bottom: max(28vh, calc(6vh + 99px + max(101px, 21vw)));
   }
 `;
 
@@ -104,7 +114,7 @@ const SliderText = styled.p`
 const Role = styled.div`
   position: absolute;
   left: 70.8%;
-  top: 45%;
+  top: var(--hero-line);
   z-index: 20;
   color: #ffffff;
   /* 24px como minimo: blanco sobre el gris (3.2:1) solo alcanza en texto grande */
@@ -128,7 +138,8 @@ const RoleAccent = styled.span``;
 /* Boton de hoja de vida bajo el rol: fondo oscuro como la pastilla de la
    ubicacion (blanco sobre #1C1D20 da 16:1; sobre el gris solo 3.2:1). */
 const CvButton = styled.a`
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
   align-items: center;
   gap: 0.65rem;
   height: 52px;
@@ -200,7 +211,7 @@ const PageTitle = styled.h1`
 const Arrow = styled.div`
   position: absolute;
   left: 70.8%;
-  top: 36%;
+  top: calc(var(--hero-line) - max(2.6rem, 9%));
   z-index: 20;
   color: #ffffff;
   line-height: 0;
@@ -215,8 +226,8 @@ const Arrow = styled.div`
   @media (max-width: 860px) {
     left: var(--gap-padding);
     top: auto;
-    /* sube lo que mide el boton de hoja de vida bajo el rol */
-    bottom: calc(19vh + 62px);
+    /* justo encima del rol (sus tres lineas mas el boton) */
+    bottom: calc(6vh + 70px + max(101px, 21vw));
 
     svg {
       width: 22px;
@@ -230,7 +241,7 @@ const Arrow = styled.div`
 const LocationPill = styled.div`
   position: absolute;
   left: 0;
-  top: 45%;
+  top: var(--hero-line);
   z-index: 20;
   display: flex;
   align-items: center;
@@ -460,7 +471,6 @@ const Home = () => {
           {translate("studio.hero_line_2")}
           <br />
           <RoleAccent>{translate("studio.hero_line_3")}</RoleAccent>
-          <br />
           <CvButton
             href={language === "en" ? Bio.resume_en : Bio.resume}
             download

@@ -5,7 +5,7 @@ import { useLanguage } from "../context/LanguageContext";
 import { Bio } from "../data/constants";
 import { RevealText, RevealBlock } from "../components/studio/Reveal";
 import { Page, Shell, PageHead, PageTitle } from "../components/studio/Layout";
-import { ArrowUpRight } from "../components/studio/Icons";
+import { ArrowUpRight, DownloadIcon } from "../components/studio/Icons";
 import { useMagnetic } from "../hooks/useMagnetic";
 
 const ContactGrid = styled.div`
@@ -257,7 +257,7 @@ const Contact = () => {
                   LinkedIn <ArrowUpRight />
                 </a>
                 <a href={language === "en" ? Bio.resume_en : Bio.resume} download>
-                  {translate("studio.cv_short")} <ArrowUpRight />
+                  {translate("studio.cv_short")} <DownloadIcon size={16} />
                 </a>
               </div>
               <div>

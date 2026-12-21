@@ -14,7 +14,7 @@ const Grid = styled.section`
   display: grid;
   grid-template-columns: 1.05fr 1fr;
   gap: clamp(2rem, 5vw, 5rem);
-  align-items: end;
+  align-items: stretch;
   margin-bottom: var(--section);
 
   @media (max-width: 860px) {
@@ -22,24 +22,36 @@ const Grid = styled.section`
   }
 `;
 
+/* 6:5 es la altura minima: si los datos ocupan mas (tablet, ingles), la
+   tarjeta se estira con ellos y los bordes de ambas columnas coinciden. */
 const Card = styled.div`
   position: relative;
+  align-self: stretch;
+  justify-self: stretch;
   aspect-ratio: 6 / 5;
   overflow: hidden;
   border-radius: 6px;
   background: radial-gradient(120% 90% at 50% 20%, #9a9da1 0%, #8e9194 55%, #83878b 100%);
+`;
+
+/* Retrato vertical (1100x1430) con la nariz al 64% de su ancho: ese punto va al
+   centro de la tarjeta con cualquier proporcion. El tope del 86% evita que se
+   recorte de mas el hombro izquierdo cuando la tarjeta es alta y angosta. */
+const Portrait = styled.div`
+  position: absolute;
+  left: 50%;
+  bottom: -9%;
+  height: 100%;
+  aspect-ratio: 1100 / 1430;
+  max-width: 86%;
+  transform: translateX(-64%);
 
   img {
-    position: absolute;
-    /* Retrato vertical (1100x1430) medido por alto en una tarjeta 6:5: la foto
-       ocupa el 64.1% del ancho. La nariz esta al 64% del recorte, asi que
-       left = 50% - 0.64 x 64.1% = 8.97% la deja en el centro. Sin transform
-       horizontal, el parallax (solo vertical) no la descuadra. */
-    left: 8.97%;
-    bottom: -9%;
+    display: block;
+    width: 100%;
     height: 100%;
-    width: auto;
-    max-width: none;
+    object-fit: contain;
+    object-position: 50% 100%;
     will-change: transform;
   }
 `;
@@ -55,6 +67,24 @@ const Side = styled.div`
   gap: 1.5rem;
 `;
 
+/* En celular el boton va de lado a lado, como la foto y las lineas. Entre 861 y
+   1100px todo es mas compacto para que la foto no tenga que estirarse tanto. */
+const Action = styled.div`
+  @media (min-width: 861px) and (max-width: 1100px) {
+    > * {
+      height: 54px;
+      padding-inline: 22px;
+    }
+  }
+
+  @media (max-width: 560px) {
+    > * {
+      width: 100%;
+      padding-inline: 12px;
+    }
+  }
+`;
+
 const Facts = styled.dl`
   margin: 0;
   display: grid;
@@ -66,6 +96,10 @@ const Facts = styled.dl`
     margin: 0;
     padding: 0.9rem 0;
     border-top: 1px solid var(--rule);
+
+    @media (min-width: 861px) and (max-width: 1100px) {
+      padding-block: 0.7rem;
+    }
   }
 
   dt {
@@ -74,6 +108,10 @@ const Facts = styled.dl`
     text-transform: uppercase;
     color: var(--ink-faint);
     padding-top: 1.05rem;
+
+    @media (min-width: 861px) and (max-width: 1100px) {
+      padding-top: 0.85rem;
+    }
   }
 
   dd {
@@ -175,10 +213,12 @@ const AboutIntro = ({ photo, facts, stats, action }) => {
   return (
     <Grid>
       <Card ref={cardRef}>
-        <img src={photo} alt="Juan Andrés Rojas" />
+        <Portrait>
+          <img src={photo} alt="Juan Andrés Rojas" />
+        </Portrait>
       </Card>
       <Side>
-        {action ? <div>{action}</div> : null}
+        {action ? <Action>{action}</Action> : null}
         <div>
           <Facts>
             {facts.map((f) => (

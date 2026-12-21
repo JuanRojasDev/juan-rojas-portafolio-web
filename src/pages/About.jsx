@@ -3,6 +3,7 @@ import styled from "styled-components";
 import { useLanguage } from "../context/LanguageContext";
 import { Bio, experiences, education, frameworks } from "../data/constants";
 import Pill from "../components/studio/Pill";
+import { DownloadIcon } from "../components/studio/Icons";
 import { RevealText, RevealBlock } from "../components/studio/Reveal";
 import HeroPortrait from "../images/juan-hero-home.webp";
 import { Page, Shell, PageHead, PageTitle } from "../components/studio/Layout";
@@ -147,6 +148,13 @@ const StackGroup = styled.div`
   }
 `;
 
+/* Texto e icono del boton de hoja de vida, alineados en una fila */
+const CvLabel = styled.span`
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+`;
+
 const About = () => {
   const { language, translate } = useLanguage();
   const cvHref = language === "en" ? Bio.resume_en : Bio.resume;
@@ -181,7 +189,10 @@ const About = () => {
             ]}
             action={
               <Pill href={cvHref} download>
-                {translate("studio.cv_download")}
+                <CvLabel>
+                  {translate("studio.cv_download")}
+                  <DownloadIcon size={20} />
+                </CvLabel>
               </Pill>
             }
           />
