@@ -1,8 +1,9 @@
 import React, { useLayoutEffect, useRef } from "react";
 import styled from "styled-components";
-import { Link, Navigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import NotFound from "./NotFound";
 import { useLanguage } from "../context/LanguageContext";
 import { getWork, getNextWork } from "../data/work";
 import { RevealText, RevealBlock } from "../components/studio/Reveal";
@@ -422,7 +423,7 @@ const CaseStudy = () => {
     return () => ctx.revert();
   }, [project, slug]);
 
-  if (!project) return <Navigate to="/work" replace />;
+  if (!project) return <NotFound />;
 
   const next = getNextWork(slug);
   const nextShot = next.gallery && next.gallery[0];

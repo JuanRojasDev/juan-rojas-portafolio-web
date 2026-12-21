@@ -41,7 +41,7 @@ const Name = styled(motion.div)`
 /** Nombre legible de la ruta actual: las secciones por su rótulo del menú y
  *  las fichas de proyecto por el nombre del proyecto. */
 const useSectionName = (pathname) => {
-  const { language, translate } = useLanguage();
+  const { translate } = useLanguage();
 
   if (pathname === "/") return translate("studio.nav_home");
   if (pathname === "/work") return translate("studio.nav_work");
@@ -51,10 +51,9 @@ const useSectionName = (pathname) => {
   if (pathname.startsWith("/work/")) {
     const project = getWork(pathname.replace("/work/", ""));
     if (project) return project.title;
-    return translate("studio.nav_work");
   }
 
-  return language === "es" ? "Inicio" : "Home";
+  return translate("studio.missing_title");
 };
 
 const PageCurtain = () => {

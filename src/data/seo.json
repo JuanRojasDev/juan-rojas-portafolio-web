@@ -1,0 +1,53 @@
+{
+  "site": "https://juanrojas.vercel.app",
+  "pages": {
+    "/": {
+      "es": {
+        "title": "Juan Andrés Rojas | Desarrollador Full-Stack especializado en IA",
+        "description": "Construyo aplicaciones web, APIs y sistemas en la nube con TypeScript, Node.js, Python y AWS, y le pongo IA a trabajar adentro. Bogotá, Colombia."
+      },
+      "en": {
+        "title": "Juan Andrés Rojas | Full-Stack Developer specialized in AI",
+        "description": "I build web apps, APIs and cloud systems with TypeScript, Node.js, Python and AWS, and put AI to work inside them. Bogotá, Colombia."
+      }
+    },
+    "/work": {
+      "es": {
+        "title": "Proyectos | Juan Andrés Rojas",
+        "description": "Plataformas web, geovisores y apps móviles que he construido, con el problema, lo que hice y el sitio en vivo."
+      },
+      "en": {
+        "title": "Work | Juan Andrés Rojas",
+        "description": "Web platforms, map viewers and mobile apps I have built, with the problem, what I did and the live site."
+      }
+    },
+    "/about": {
+      "es": {
+        "title": "Acerca | Juan Andrés Rojas",
+        "description": "Mi experiencia, las tecnologías con las que trabajo y mi hoja de vida en PDF."
+      },
+      "en": {
+        "title": "About | Juan Andrés Rojas",
+        "description": "My experience, the technologies I work with and my CV in PDF."
+      }
+    },
+    "/contact": {
+      "es": {
+        "title": "Contacto | Juan Andrés Rojas",
+        "description": "Escríbeme por correo, LinkedIn o el formulario."
+      },
+      "en": {
+        "title": "Contact | Juan Andrés Rojas",
+        "description": "Write to me by email, LinkedIn or the form."
+      }
+    }
+  },
+  "missing": {
+    "es": {
+      "title": "Página no encontrada | Juan Andrés Rojas"
+    },
+    "en": {
+      "title": "Page not found | Juan Andrés Rojas"
+    }
+  }
+}

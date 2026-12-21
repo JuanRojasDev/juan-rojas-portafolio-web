@@ -19,6 +19,8 @@ import Work from "./pages/Work";
 import CaseStudy from "./pages/CaseStudy";
 import About from "./pages/About";
 import Contact from "./pages/Contact";
+import NotFound from "./pages/NotFound";
+import { usePageMeta } from "./hooks/usePageMeta";
 
 const Frame = styled.div`
   position: relative;
@@ -72,6 +74,7 @@ const pageMotion = {
 
 const Routed = () => {
   const location = useLocation();
+  usePageMeta();
 
   return (
     <AnimatePresence mode="wait">
@@ -82,7 +85,7 @@ const Routed = () => {
           <Route path="/work/:slug" element={<CaseStudy />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
-          <Route path="*" element={<Home />} />
+          <Route path="*" element={<NotFound />} />
         </Routes>
       </motion.div>
     </AnimatePresence>

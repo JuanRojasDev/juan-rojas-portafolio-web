@@ -155,6 +155,13 @@ const CvLabel = styled.span`
   gap: 0.6rem;
 `;
 
+/* Las fechas se guardan en espanol; en ingles cambian los meses y "Actualidad" */
+const MONTHS_EN = { Ene: "Jan", Abr: "Apr", Ago: "Aug", Dic: "Dec", Actualidad: "Present" };
+const dateIn = (date, language) =>
+  language === "en"
+    ? date.replace(/Ene|Abr|Ago|Dic|Actualidad/g, (word) => MONTHS_EN[word])
+    : date;
+
 const About = () => {
   const { language, translate } = useLanguage();
   const cvHref = language === "en" ? Bio.resume_en : Bio.resume;
@@ -204,9 +211,9 @@ const About = () => {
             {experiences.map((item) => (
               <RevealBlock key={item.id} y={24}>
                 <Entry>
-                  <EntryDate>{item.date}</EntryDate>
+                  <EntryDate>{dateIn(item.date, language)}</EntryDate>
                   <EntryBody>
-                    <h3>{item.role}</h3>
+                    <h3>{(language === "en" && item.role_en) || item.role}</h3>
                     <h4>{item.company}</h4>
                     <Tags>
                       {(item.skills || []).map((skill) => (
@@ -244,10 +251,10 @@ const About = () => {
             {education.map((item) => (
               <RevealBlock key={item.id} y={24}>
                 <Entry>
-                  <EntryDate>{item.date}</EntryDate>
+                  <EntryDate>{dateIn(item.date, language)}</EntryDate>
                   <EntryBody>
                     <h3>{item.school}</h3>
-                    <h4>{item.degree}</h4>
+                    <h4>{(language === "en" && item.degree_en) || item.degree}</h4>
                   </EntryBody>
                 </Entry>
               </RevealBlock>

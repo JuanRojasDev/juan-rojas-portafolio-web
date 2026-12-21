@@ -2,6 +2,9 @@
 // Generadas desde cada sitio en vivo y optimizadas; viven en el repo para no
 // depender de ningún servicio externo.
 import aitecShot from "../images/work/aitec.jpg";
+import snakeMeta from "../images/work/snake-meta.jpg";
+import aktua from "../images/work/aktua.jpg";
+import unillanos from "../images/work/unillanos.jpg";
 import inventioShot from "../images/work/inventio.jpg";
 import inventioMobile from "../images/work/inventio-mobile.jpg";
 import ganappiShot from "../images/work/ganappi.jpg";
@@ -176,7 +179,7 @@ export const work = [
     accent: "#2E7D32",
     liveUrl: "https://ganappi.com/",
     repoUrl: "",
-    stack: ["React", "JavaScript", "CSS", "App móvil", "Web"],
+    stack: ["React", "JavaScript", "CSS", "Android & iOS", "Web"],
     categories: ["web", "mobile"],
     featured: true,
     intro: {
@@ -476,9 +479,9 @@ export const work = [
     },
     gallery: [
       {
-        src: "https://i.ibb.co/ffbchB6/1710953065501.jpg",
-        alt: "Snake Meta",
-        full: true,
+        src: snakeMeta,
+        alt: "App Snake Meta en dos celulares",
+        hero: true,
       },
     ],
   },
@@ -514,9 +517,9 @@ export const work = [
     },
     gallery: [
       {
-        src: "https://i.ibb.co/rDfB3Hh/1710960857056.jpg",
-        alt: "Aktua",
-        full: true,
+        src: aktua,
+        alt: "App Aktua en dos celulares",
+        hero: true,
       },
     ],
   },
@@ -550,9 +553,9 @@ export const work = [
     },
     gallery: [
       {
-        src: "https://i.ibb.co/xbr5HwF/speechunillanos.png",
-        alt: "Landing Unillanos",
-        full: true,
+        src: unillanos,
+        alt: "Landing de agradecimientos de Unillanos",
+        hero: true,
       },
     ],
   },

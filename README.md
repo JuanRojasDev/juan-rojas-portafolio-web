@@ -1,140 +1,30 @@
-# Juan Andrés Rojas - Portfolio
+# Portafolio de Juan Andrés Rojas
 
-Portfolio personal de desarrollo web con diseño inspirado en las mejores prácticas de la industria. Presenta mis habilidades, proyectos y experiencia como desarrollador Full-Stack.
+Mi sitio personal: [juanrojas.vercel.app](https://juanrojas.vercel.app)
 
-### 🌐 Website: [juanrojas.vercel.app](https://juanrojas.vercel.app/)
+Soy desarrollador Full-Stack especializado en IA. Aquí muestro los proyectos en los que he trabajado, mi experiencia y mi hoja de vida. Está en español e inglés.
 
-## ✨ Características
+## Con qué está hecho
 
-- **Diseño Moderno**: Implementación pixel-perfect con animaciones suaves y transiciones elegantes
-- **Cursor Personalizado**: Cursor interactivo con `mix-blend-mode` y efectos magnéticos
-- **Smooth Scrolling**: Integración de Lenis para navegación fluida
-- **Animaciones Avanzadas**: GSAP y Framer Motion para efectos visuales impactantes
-- **Preloader Animado**: Carga inicial con contador y saludos multiidioma
-- **Responsive Design**: Optimizado para todos los dispositivos
-- **Multiidioma**: Soporte completo para Español e Inglés
-- **Modo Oscuro**: Secciones con paleta oscura para mejor contraste
+React y styled-components. Las animaciones usan GSAP, Framer Motion y Lenis, y el formulario de contacto envía con EmailJS. Está publicado en Vercel.
 
-## 🚀 Tecnologías
-
-- **Frontend**: React 18, React Router DOM
-- **Styling**: Styled Components
-- **Animaciones**: GSAP, Framer Motion, Lenis
-- **3D**: Three.js, React Three Fiber
-- **Formularios**: EmailJS
-- **Internacionalización**: React i18next
-- **Build**: React Scripts
-
-## 📦 Instalación
+## Cómo correrlo
 
 ```bash
-# Clonar el repositorio
-git clone https://github.com/JuanRojasDev/juan-rojas-portafolio-web.git
-
-# Navegar al directorio
-cd juan-rojas-portafolio-web
-
-# Instalar dependencias
 npm install
-
-# Iniciar servidor de desarrollo
 npm start
-
-# Construir para producción
-npm run build
 ```
 
-## 🎨 Estructura del Proyecto
+`npm run build` genera la versión final y crea una página por proyecto, para que cada enlace tenga su propio título e imagen al compartirlo.
 
-```
-src/
-├── components/
-│   ├── canvas/          # Componentes 3D (Three.js)
-│   ├── cards/           # Tarjetas de proyectos, experiencia
-│   ├── sections/        # Secciones principales
-│   └── studio/          # Componentes reutilizables
-├── pages/               # Páginas del sitio
-├── data/                # Datos y constantes
-├── context/             # Context API (idioma, etc.)
-├── hooks/               # Custom hooks
-├── images/              # Imágenes y assets
-└── utils/               # Utilidades y helpers
-```
+## Dónde está cada cosa
 
-## 🎯 Secciones
+- `src/data/work.js`: los proyectos
+- `src/data/constants.js`: experiencia, estudios y tecnologías
+- `src/data/translations.js`: los textos en los dos idiomas
+- `src/data/seo.json`: títulos y descripciones de cada página
+- `src/pages`: las páginas del sitio
 
-1. **Hero** - Presentación con animación marquee y foto
-2. **About** - Información personal y profesional
-3. **Work** - Portfolio de proyectos destacados
-4. **Skills** - Habilidades técnicas y frameworks
-5. **Experience** - Experiencia laboral
-6. **Education** - Formación académica
-7. **Contact** - Formulario de contacto
+## Contacto
 
-## 🔧 Configuración
-
-### Variables de Entorno
-
-```env
-REACT_APP_EMAILJS_SERVICE_ID=tu_service_id
-REACT_APP_EMAILJS_TEMPLATE_ID=tu_template_id
-REACT_APP_EMAILJS_PUBLIC_KEY=tu_public_key
-```
-
-### Personalización
-
-1. Actualiza `src/data/constants.js` con tu información personal
-2. Reemplaza las imágenes en `public/` y `src/images/`
-3. Modifica los colores en `src/index.css` (variables CSS)
-4. Ajusta las traducciones en `src/data/translations.js`
-
-## 📱 Características Responsive
-
-- **Desktop** (> 960px): Experiencia completa con cursor personalizado
-- **Tablet** (720px - 960px): Layout adaptado, animaciones optimizadas
-- **Mobile** (< 720px): Diseño vertical, navegación simplificada
-
-## 🎨 Sistema de Diseño
-
-### Tipografía
-- **Principal**: PP Neue Montreal
-- **Fallback**: Inter, System Sans
-
-### Paleta de Colores
-- **Paper**: `#999d9e` (Fondo claro)
-- **Ink**: `#1c1d20` (Texto principal)
-- **Accent**: `#455ce9` (Color de énfasis)
-
-### Animaciones
-- **Entrada**: `expo.out` (1.2s)
-- **Hover**: `ease` (0.4s)
-- **Scroll**: ScrollTrigger con reveal effects
-
-## 🚀 Deploy
-
-### Vercel (Recomendado)
-```bash
-npm run build
-vercel --prod
-```
-
-### GitHub Pages
-```bash
-npm run deploy
-```
-re/nueva-caracteristica`)
-5. Abre un Pull Request
-
-## 📧 Contacto
-
-- **Email**: rojassalinasjuanandres@gmail.com
-- **LinkedIn**: [Juan Andrés Rojas](https://www.linkedin.com/in/juan-andres-rojas-salinas-2a74b31bb/)
-- **GitHub**: [@JuanRojasDev](https://github.com/JuanRojasDev)
-
-## 📝 Licencia
-
-Este proyecto está bajo la Licencia MIT. Ver el archivo [LICENSE](LICENSE) para más detalles.
-
----
-
-Desarrollado con ❤️ por Juan Andrés Rojas
+[rojassalinasjuanandres@gmail.com](mailto:rojassalinasjuanandres@gmail.com) o por [LinkedIn](https://www.linkedin.com/in/juan-andres-rojas/)

@@ -79,6 +79,11 @@ const studioEn = {
   contact_title: "Contact",
   send: "Send",
   send_error: "Something went wrong. Write me directly instead.",
+
+  missing_title: "Page not found",
+  missing_text: "The link may have changed or have a typo. My projects are still here.",
+  missing_work: "See projects",
+  missing_home: "Go home",
 };
 
 const studioEs = {
@@ -158,6 +163,11 @@ const studioEs = {
   contact_title: "Contacto",
   send: "Enviar",
   send_error: "Algo falló. Escríbeme directamente.",
+
+  missing_title: "Página no encontrada",
+  missing_text: "Puede que el enlace haya cambiado o tenga un error. Mis proyectos siguen aquí.",
+  missing_work: "Ver proyectos",
+  missing_home: "Ir al inicio",
 };
 
 export const translations = {
