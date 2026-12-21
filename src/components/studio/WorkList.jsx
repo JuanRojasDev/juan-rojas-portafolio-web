@@ -2,6 +2,7 @@ import React, { useRef } from "react";
 import styled from "styled-components";
 import { Link } from "react-router-dom";
 import gsap from "gsap";
+import { titleOf } from "../../data/work";
 import { useLanguage } from "../../context/LanguageContext";
 import { RevealBlock } from "./Reveal";
 
@@ -220,7 +221,7 @@ const WorkList = ({ items }) => {
             data-cursor="View"
             onMouseEnter={() => handleEnter(i)}
           >
-            <Name>{project.title}</Name>
+            <Name>{titleOf(project, language)}</Name>
             <Role>{(project.highlight || project.role)[language]}</Role>
             <Year>{project.year}</Year>
           </Row>

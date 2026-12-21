@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
 import { useLanguage } from "../context/LanguageContext";
-import { getWork } from "../data/work";
+import { getWork, titleOf } from "../data/work";
 import seo from "../data/seo.json";
 
 /* Titulo, descripcion e idioma de la pestana segun la pagina abierta */
@@ -14,7 +14,7 @@ export const usePageMeta = () => {
     const project = path.startsWith("/work/") && getWork(path.slice(6));
     const meta = project
       ? {
-          title: `${project.title} | Juan Andrés Rojas`,
+          title: `${titleOf(project, language)} | Juan Andrés Rojas`,
           description: project.intro[language],
         }
       : (seo.pages[path] || seo.missing)[language];

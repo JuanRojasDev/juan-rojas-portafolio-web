@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from "react";
 import styled from "styled-components";
 import { useLanguage } from "../context/LanguageContext";
-import { work } from "../data/work";
+import { work, titleOf } from "../data/work";
 import { RevealText, RevealBlock } from "../components/studio/Reveal";
 import { Link } from "react-router-dom";
 import WorkList from "../components/studio/WorkList";
@@ -221,7 +221,7 @@ const Work = () => {
                       />
                     )}
                   </figure>
-                  <h3>{project.title}</h3>
+                  <h3>{titleOf(project, language)}</h3>
                   <p>{(project.highlight || project.role)[language]}</p>
                 </Card>
               </RevealBlock>

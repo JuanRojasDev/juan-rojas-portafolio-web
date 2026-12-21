@@ -44,7 +44,7 @@ const studioEn = {
   cat_all: "All",
   cat_web: "Web",
   cat_mobile: "Mobile",
-  cat_ml: "Machine learning",
+  cat_ml: "AI",
 
   meta_role: "Role / Services",
   meta_credits: "Credits",
@@ -128,7 +128,7 @@ const studioEs = {
   cat_all: "Todos",
   cat_web: "Web",
   cat_mobile: "Móvil",
-  cat_ml: "Machine learning",
+  cat_ml: "IA",
 
   meta_role: "Rol / Servicios",
   meta_credits: "Créditos",

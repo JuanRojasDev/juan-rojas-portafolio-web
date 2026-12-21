@@ -3,7 +3,7 @@ import styled from "styled-components";
 import { AnimatePresence, motion } from "framer-motion";
 import { useLocation, useParams } from "react-router-dom";
 import { useLanguage } from "../../context/LanguageContext";
-import { getWork } from "../../data/work";
+import { getWork, titleOf } from "../../data/work";
 
 /* ─── Cortina de cambio de página ───
    Al navegar, una pantalla oscura sube cubriendo, muestra el nombre de la
@@ -41,7 +41,7 @@ const Name = styled(motion.div)`
 /** Nombre legible de la ruta actual: las secciones por su rótulo del menú y
  *  las fichas de proyecto por el nombre del proyecto. */
 const useSectionName = (pathname) => {
-  const { translate } = useLanguage();
+  const { language, translate } = useLanguage();
 
   if (pathname === "/") return translate("studio.nav_home");
   if (pathname === "/work") return translate("studio.nav_work");
@@ -50,7 +50,7 @@ const useSectionName = (pathname) => {
 
   if (pathname.startsWith("/work/")) {
     const project = getWork(pathname.replace("/work/", ""));
-    if (project) return project.title;
+    if (project) return titleOf(project, language);
   }
 
   return translate("studio.missing_title");

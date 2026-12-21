@@ -5,10 +5,11 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import NotFound from "./NotFound";
 import { useLanguage } from "../context/LanguageContext";
-import { getWork, getNextWork } from "../data/work";
+import { getWork, getNextWork, titleOf } from "../data/work";
 import { RevealText, RevealBlock } from "../components/studio/Reveal";
 import { Page, Shell, PageHead, PageTitle } from "../components/studio/Layout";
 import Pill from "../components/studio/Pill";
+import TenderFlow from "../components/studio/TenderFlow";
 import DeviceFrame from "../components/studio/DeviceFrame";
 import { ArrowUpRight } from "../components/studio/Icons";
 import { useMagnetic } from "../hooks/useMagnetic";
@@ -196,6 +197,11 @@ const Access = styled.div`
 `;
 
 const BodyText = styled.div`
+  /* Cada parrafo va en su propio bloque: el aire lo pone el contenedor */
+  > * + * {
+    margin-top: clamp(1.4rem, 2.2vw, 2rem);
+  }
+
   p {
     font-size: var(--body-lg);
     line-height: 1.45;
@@ -436,7 +442,7 @@ const CaseStudy = () => {
       <Shell>
         <PageHead>
           <PageTitle>
-            <RevealText delay={0.05}>{project.title}</RevealText>
+            <RevealText delay={0.05}>{titleOf(project, language)}</RevealText>
           </PageTitle>
           <RevealBlock delay={0.25} y={20}>
             <Subtitle>{project.subtitle[language]}</Subtitle>
@@ -519,6 +525,10 @@ const CaseStudy = () => {
         </Body>
       </Shell>
 
+      {project.flow && (
+        <TenderFlow data={project.flow} accent={project.accent} language={language} />
+      )}
+
       {bands.map((band, i) => (
         // eslint-disable-next-line react/no-array-index-key
         <Band key={i} $bg={band.bg} $accent={project.accent}>
@@ -542,7 +552,7 @@ const CaseStudy = () => {
           <NextBlock>
             <NextLink to={`/work/${next.slug}`} data-cursor="View">
               <p className="label">{translate("studio.next_case")}</p>
-              {next.title}
+              {titleOf(next, language)}
             </NextLink>
 
             <TileWindow aria-hidden="true">

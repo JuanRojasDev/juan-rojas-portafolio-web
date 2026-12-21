@@ -1,6 +1,7 @@
 // ─── Capturas ───
 // Generadas desde cada sitio en vivo y optimizadas; viven en el repo para no
 // depender de ningún servicio externo.
+import licitacionesIa from "../images/work/licitaciones-ia.jpg";
 import aitecShot from "../images/work/aitec.jpg";
 import snakeMeta from "../images/work/snake-meta.jpg";
 import aktua from "../images/work/aktua.jpg";
@@ -37,6 +38,109 @@ import ganappiPlataforma from "../images/work/ganappi-plataforma.jpg";
 // se muestra con su color de marca.
 
 export const work = [
+  {
+    // Las cifras salen de la hoja de vida de Juan. El ejemplo es ficticio: no
+    // usa pliegos ni nombres de clientes.
+    slug: "licitaciones-ia",
+    title: "Licitaciones con IA",
+    title_en: "AI for public tenders",
+    subtitle: { es: "Agentes que leen pliegos y estiman costos", en: "Agents that read tenders and estimate costs" },
+    role: { es: "Diseño del flujo, backend & IA", en: "Pipeline design, backend & AI" },
+    highlight: {
+      es: "Más de 280 capítulos leídos por agentes, con la cita de cada dato",
+      en: "280+ chapters read by agents, with a quote behind every fact",
+    },
+    credits: { es: "Invent.io", en: "Invent.io" },
+    location: "Bogotá, Colombia",
+    year: "2026",
+    accent: "#3246B8",
+    liveUrl: "",
+    repoUrl: "",
+    stack: ["Python", "AWS Lambda", "DynamoDB", "Make AI Agents", "GPT", "Qwen & Llama", "Tesseract OCR", "Playwright", "Slack"],
+    categories: ["ml"],
+    featured: true,
+    intro: {
+      es: "Un flujo de agentes de IA que lee pliegos de licitación capítulo por capítulo y estima cuánto cuesta ejecutar el proyecto.",
+      en: "A flow of AI agents that reads public tenders chapter by chapter and estimates what the project costs to deliver.",
+    },
+    body: {
+      es: [
+        "Lo que define el costo de una licitación está repartido por todo el pliego: el personal que exigen, los plazos, los ensayos, los viajes. Antes de decidir si vale la pena ofertar, alguien tiene que leerlo completo.",
+        "Diseñé un flujo de varios agentes que hace esa lectura. Los lectores revisan un capítulo cada uno y entregan los hechos que afectan el costo en JSON, con la cita literal del pliego. Otro agente los reúne y arma el costo de producción. Usan modelos GPT en Make y los coordino desde AWS Lambda con Python.",
+        "También construí dos piezas que trabajan sobre las mismas licitaciones: los scrapers que revisan 11 portales de contratación a diario, y un analizador que lee los PDF, incluso escaneados, y compara cada requisito con la experiencia registrada de la empresa. Si el modelo principal falla, responde otro de respaldo.",
+      ],
+      en: [
+        "What drives the cost of a public tender is spread across the whole document: the staff it requires, the deadlines, the lab tests, the travel. Before deciding whether to bid, someone has to read all of it.",
+        "I designed a flow of several agents that does that reading. Each reader takes one chapter and returns the facts that affect cost as JSON, with the literal quote from the tender. Another agent brings them together into the production cost. They run on GPT models in Make, and I orchestrate them from AWS Lambda with Python.",
+        "I also built two pieces that work on the same tenders: the scrapers that check 11 procurement portals every day, and an analyzer that reads the PDFs, scanned ones included, and compares each requirement with the company's registered experience. If the main model fails, a fallback model answers.",
+      ],
+    },
+    flow: {
+      es: {
+        figures: [
+          { value: "11", label: "portales revisados a diario" },
+          { value: "280+", label: "capítulos leídos por agentes" },
+          { value: "13", label: "estimaciones de costo entregadas" },
+        ],
+        title: "Del portal al costo del proyecto",
+        steps: [
+          { name: "Encontrar", text: "Los scrapers revisan los portales, guardan cada licitación en un mismo formato y avisan al equipo en Slack." },
+          { name: "Leer", text: "Cada capítulo del pliego va a un agente lector, que busca solo lo que afecta el costo." },
+          { name: "Citar", text: "Cada dato vuelve con la frase exacta del pliego, para que cualquiera pueda comprobarlo." },
+          { name: "Estimar", text: "Un agente consolidador reúne los datos de todos los capítulos y arma el costo de producción." },
+        ],
+        example: {
+          sourceTitle: "Lo que dice el pliego",
+          before: "El contratista dispondrá del equipo mínimo de trabajo.",
+          quote: "Se requieren dos (2) ingenieros de campo con dedicación del 100 % durante cuatro (4) meses.",
+          after: "Las hojas de vida se entregarán antes del acta de inicio.",
+          outputTitle: "Lo que entrega el agente",
+          output: `{
+  "tipo": "personal",
+  "cargo": "Ingeniero de campo",
+  "cantidad": 2,
+  "dedicacion": 1.0,
+  "meses": 4,
+  "cita": "Se requieren dos (2) ingenieros de campo con dedicación del 100 % durante cuatro (4) meses."
+}`,
+          note: "Ejemplo ilustrativo con datos ficticios.",
+        },
+      },
+      en: {
+        figures: [
+          { value: "11", label: "portals checked every day" },
+          { value: "280+", label: "chapters read by agents" },
+          { value: "13", label: "cost estimates delivered" },
+        ],
+        title: "From the portal to the project cost",
+        steps: [
+          { name: "Find", text: "The scrapers check the portals, save every tender in one format and alert the team on Slack." },
+          { name: "Read", text: "Each chapter goes to a reader agent, which looks only for what affects the cost." },
+          { name: "Quote", text: "Every fact comes back with the exact sentence from the tender, so anyone can check it." },
+          { name: "Estimate", text: "A consolidator agent brings together the facts from every chapter and builds the production cost." },
+        ],
+        example: {
+          sourceTitle: "What the tender says",
+          before: "The contractor shall provide the minimum work team.",
+          quote: "Two (2) field engineers are required at 100% dedication for four (4) months.",
+          after: "CVs must be submitted before the start date.",
+          outputTitle: "What the agent returns",
+          output: `{
+  "type": "staff",
+  "role": "Field engineer",
+  "quantity": 2,
+  "dedication": 1.0,
+  "months": 4,
+  "quote": "Two (2) field engineers are required at 100% dedication for four (4) months."
+}`,
+          note: "Illustrative example with made-up data.",
+        },
+      },
+    },
+    gallery: [
+      { src: licitacionesIa, alt: "Una frase del pliego convertida en datos con su cita", hero: true },
+    ],
+  },
   {
     // Repositorio privado de la entidad; el enlace es el sitio de pruebas (demo).
     slug: "manglar",
@@ -562,6 +666,10 @@ export const work = [
 ];
 
 export const featuredWork = work.filter((p) => p.featured);
+
+/* Algunos proyectos tienen nombre propio en ingles */
+export const titleOf = (project, language) =>
+  (language === "en" && project.title_en) || project.title;
 
 export const getWork = (slug) => work.find((p) => p.slug === slug);
 
