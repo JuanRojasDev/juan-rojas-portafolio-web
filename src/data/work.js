@@ -23,7 +23,7 @@ import neerta3 from "../images/work/neerta-3.jpg";
 import inventio2 from "../images/work/inventio-2.jpg";
 import ganappiModulos from "../images/work/ganappi-modulos.jpg";
 import ganappiComo from "../images/work/ganappi-como.jpg";
-import ganappiBusiness from "../images/work/ganappi-business.jpg";
+import ganappiPlataforma from "../images/work/ganappi-plataforma.jpg";
 
 // ─── Work — modelo de datos de los case studies ───
 // Cada proyecto se renderiza como una página propia en /work/:slug
@@ -196,24 +196,24 @@ export const work = [
       ],
     },
     gallery: [
-      { src: ganappiShot, alt: "Plataforma GanAppi", hero: true },
+      { src: ganappiShot, alt: "Portada de GanAppi: Su finca, al día", hero: true },
       {
         bg: "light",
         items: [
-          { src: ganappiModulos, alt: "Modulos de GanAppi", device: "monitor" },
+          { src: ganappiModulos, alt: "Módulos de GanAppi", device: "monitor" },
         ],
       },
       {
         bg: "accent",
         items: [
-          { src: ganappiComo, alt: "Como funciona GanAppi", device: "browser" },
+          { src: ganappiComo, alt: "Cómo funciona GanAppi", device: "browser" },
         ],
       },
       {
         bg: "light",
         items: [
-          { src: ganappiBusiness, alt: "GanAppi Business", device: "laptop" },
-          { src: ganappiMobile, alt: "GanAppi en movil", device: "phone" },
+          { src: ganappiPlataforma, alt: "Una app para el dueño y para el encargado", device: "laptop" },
+          { src: ganappiMobile, alt: "GanAppi en el celular", device: "phone" },
         ],
       },
     ],
