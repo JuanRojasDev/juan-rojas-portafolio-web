@@ -1,11 +1,13 @@
-import React, { useId, useRef, useState } from "react";
+import React, { useRef } from "react";
 import styled from "styled-components";
 import { RevealBlock } from "./Reveal";
 import { getLenis } from "./SmoothScroll";
+import TenderSim from "./TenderSim";
+import { tenderSim } from "../../data/tenderSim";
 
 /* ─── Como funciona un flujo de agentes ───
-   Cifras, el proceso paso a paso con su evidencia y, si hay capturas, el
-   calculo del costo antes y despues de cambiar un dato. */
+   Cifras, un ejercicio interactivo, el proceso por dentro con su evidencia
+   y las pantallas del modulo de costos. */
 const Wrap = styled.section`
   max-width: var(--max);
   margin: 0 auto;
@@ -111,6 +113,18 @@ const Text = styled.p`
   color: var(--ink-soft);
 `;
 
+const Exercise = styled.section`
+  margin-bottom: clamp(4rem, 9vw, 8rem);
+
+  h2 {
+    margin-bottom: 1rem;
+  }
+
+  [data-sim] {
+    margin-top: clamp(1.75rem, 3vw, 2.75rem);
+  }
+`;
+
 const Figure = styled.figure`
   min-width: 0;
   margin: ${({ $flush }) => ($flush ? "0" : "clamp(1.4rem, 2.4vw, 2rem) 0 0")};
@@ -122,48 +136,6 @@ const Caption = styled.figcaption`
   font-size: 0.875rem;
   line-height: 1.45;
   color: var(--ink-soft);
-`;
-
-/* Mensaje de Slack rehecho en codigo: el pie dice que es una recreacion */
-const Message = styled.div`
-  padding: clamp(1.25rem, 2.4vw, 2rem);
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-
-  dl {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    gap: 0.45rem 1.25rem;
-    margin: 0;
-    font-size: 1rem;
-    line-height: 1.45;
-  }
-
-  dt {
-    color: var(--ink-soft);
-  }
-
-  dd {
-    margin: 0;
-    overflow-wrap: anywhere;
-  }
-
-  ul {
-    list-style: none;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
-    margin: 1.4rem 0 0;
-    padding: 0;
-  }
-
-  li {
-    padding: 0.4rem 0.85rem;
-    border: 1px solid var(--rule-solid);
-    border-radius: 999px;
-    font-size: 0.9375rem;
-    line-height: 1.4;
-  }
 `;
 
 const Quote = styled.blockquote`
@@ -289,70 +261,9 @@ const Shot = ({ shot, labels }) => {
   );
 };
 
-/* ─── Recalculo: la misma pantalla antes y despues de cambiar un dato ─── */
+/* ─── El modulo real de costos ─── */
 const Cost = styled.div`
   margin-top: clamp(4rem, 9vw, 8rem);
-`;
-
-const Switch = styled.fieldset`
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0.6rem;
-  margin: clamp(1.6rem, 3vw, 2.4rem) 0 1.1rem;
-  padding: 0;
-  border: 0;
-
-  legend {
-    float: left;
-    margin-right: 0.6rem;
-    font-size: 1rem;
-  }
-
-  @media (max-width: 560px) {
-    legend {
-      width: 100%;
-    }
-  }
-
-  label {
-    position: relative;
-    display: inline-flex;
-    align-items: center;
-    min-height: 46px;
-    padding: 0 20px;
-    border: 1px solid var(--rule-solid);
-    border-radius: 23px;
-    font-size: 0.9375rem;
-    font-weight: 450;
-    cursor: pointer;
-    transition: background-color 0.2s ease, color 0.2s ease;
-  }
-
-  input {
-    position: absolute;
-    inset: 0;
-    margin: 0;
-    opacity: 0;
-    cursor: pointer;
-  }
-
-  label:has(input:checked) {
-    border-color: var(--ink);
-    background: var(--ink);
-    color: var(--paper-on-ink);
-  }
-
-  label:has(input:focus-visible) {
-    outline: 2px solid var(--accent);
-    outline-offset: 2px;
-  }
-`;
-
-const Total = styled.p`
-  margin-top: 1.1rem;
-  font-size: var(--body-lg);
-  line-height: 1.35;
 `;
 
 const Pair = styled.div`
@@ -367,49 +278,28 @@ const Pair = styled.div`
   }
 `;
 
-const CostSection = ({ cost, labels }) => {
-  const [active, setActive] = useState(0);
-  const name = useId();
-  const current = cost.options[active];
+const CostSection = ({ cost, labels }) => (
+  <Cost>
+    <RevealBlock y={24}>
+      <Heading>{cost.title}</Heading>
+      <Text>{cost.text}</Text>
+    </RevealBlock>
 
-  return (
-    <Cost>
-      <RevealBlock y={24}>
-        <Heading>{cost.title}</Heading>
-        <Text>{cost.text}</Text>
-      </RevealBlock>
+    <Figure>
+      <Shot shot={cost.shot} labels={labels} />
+      <Caption>{cost.caption}</Caption>
+    </Figure>
 
-      <Switch>
-        <legend>{cost.legend}</legend>
-        {cost.options.map(({ label }, i) => (
-          <label key={label}>
-            <input
-              type="radio"
-              name={name}
-              checked={i === active}
-              onChange={() => setActive(i)}
-            />
-            {label}
-          </label>
-        ))}
-      </Switch>
-      <Figure $flush>
-        <Shot shot={current.shot} labels={labels} />
-        <Total aria-live="polite">{current.result}</Total>
-        <Caption>{cost.caption}</Caption>
-      </Figure>
-
-      <Pair>
-        {cost.details.map(({ shot, caption }) => (
-          <Figure key={caption} $flush>
-            <Shot shot={shot} labels={labels} />
-            <Caption>{caption}</Caption>
-          </Figure>
-        ))}
-      </Pair>
-    </Cost>
-  );
-};
+    <Pair>
+      {cost.details.map(({ shot, caption }) => (
+        <Figure key={caption} $flush>
+          <Shot shot={shot} labels={labels} />
+          <Caption>{caption}</Caption>
+        </Figure>
+      ))}
+    </Pair>
+  </Cost>
+);
 
 const TenderFlow = ({ data, language }) => {
   const { figures, figuresNote, title, steps, cost, labels } = data[language];
@@ -428,35 +318,23 @@ const TenderFlow = ({ data, language }) => {
         <FiguresNote>{figuresNote}</FiguresNote>
       </RevealBlock>
 
+      <Exercise aria-labelledby="ejercicio">
+        <RevealBlock y={24}>
+          <Heading id="ejercicio">{tenderSim[language].title}</Heading>
+          <Text>{tenderSim[language].lead}</Text>
+        </RevealBlock>
+        <TenderSim language={language} />
+      </Exercise>
+
       <RevealBlock y={24}>
         <Heading>{title}</Heading>
       </RevealBlock>
       <Steps>
-        {steps.map(({ name, text, message, quote, shot, caption }) => (
+        {steps.map(({ name, text, quote, shot, caption }) => (
           <li key={name}>
             <h3>{name}</h3>
             <div>
               <Text>{text}</Text>
-              {message && (
-                <Figure>
-                  <Message>
-                    <dl>
-                      {message.fields.map(([label, value]) => (
-                        <React.Fragment key={label}>
-                          <dt>{label}</dt>
-                          <dd>{value}</dd>
-                        </React.Fragment>
-                      ))}
-                    </dl>
-                    <ul>
-                      {message.reactions.map((reaction) => (
-                        <li key={reaction}>{reaction}</li>
-                      ))}
-                    </ul>
-                  </Message>
-                  <Caption>{message.note}</Caption>
-                </Figure>
-              )}
               {quote && (
                 <Figure>
                   <Quote>{quote.text}</Quote>

@@ -8,7 +8,6 @@ import licitAnalisis from "../images/work/licitaciones/licit-analisis.jpg";
 import licitContraste from "../images/work/licitaciones/licit-contraste.jpg";
 import licitLector from "../images/work/licitaciones/licit-lector.jpg";
 import licitAntes from "../images/work/licitaciones/licit-antes.jpg";
-import licitDespues from "../images/work/licitaciones/licit-despues.jpg";
 import licitFlujo from "../images/work/licitaciones/licit-flujo.jpg";
 import licitSupuestos from "../images/work/licitaciones/licit-supuestos.jpg";
 import aitecShot from "../images/work/aitec.jpg";
@@ -93,7 +92,7 @@ export const work = [
           { value: "69", label: "capítulos leídos en 3 min 49 s" },
         ],
         figuresNote: "Datos al 21 de diciembre de 2026. La lectura es de una ejecución del 26 de noviembre, y el tiempo incluye armar el borrador del costo, que queda listo para que una persona lo revise.",
-        title: "Del portal a la oferta",
+        title: "Así funciona por dentro",
         steps: [
           {
             name: "Encontrar",
@@ -106,19 +105,6 @@ export const work = [
             text: "A las 8:00 a. m. las oportunidades llegan a Slack. El equipo reacciona al mensaje y el sistema hace el resto.",
             shot: { src: licitReacciones, w: 700, h: 505, alt: "Flujo ramificado que actúa según la reacción del equipo en Slack" },
             caption: "El flujo que responde a las reacciones. Cada rama es una decisión posible.",
-            message: {
-              fields: [
-                ["Portal", "SECOP"],
-                ["Entidad", "Gobernación Norte de Santander"],
-                ["Título", "Reforestación y aislamiento (Fase de Selección)"],
-                ["Objeto", "Recuperación y sostenibilidad de las funciones ecosistémicas del departamento a través de la reforestación y aislamiento de zonas específicas en Norte de Santander"],
-                ["Referencia", "LP-SMARNS-03227-2026"],
-                ["Cuantía", "2.699.877.551 COP"],
-                ["Termina", "08-Oct-2026 08:00"],
-              ],
-              reactions: ["👍 Abre el estudio, crea la carpeta y agenda el cierre", "❌ La descarta"],
-              note: "Recreación a partir de un mensaje real, de un proceso público que ya cerró.",
-            },
           },
           {
             name: "Leer el pliego",
@@ -148,21 +134,9 @@ export const work = [
           },
         ],
         cost: {
-          title: "La IA propone y las fórmulas suman",
-          text: "Si alguien cambia un dato, la pantalla recalcula en el momento. Prueba con la dedicación del director.",
-          legend: "Dedicación del director",
-          options: [
-            {
-              label: "50 %",
-              shot: { src: licitAntes, w: 1848, h: 1064, alt: "Cuadro de costo con el director al 50 % y un total de 228.240.000" },
-              result: "Total: $228.240.000, dentro del presupuesto oficial de $240.000.000.",
-            },
-            {
-              label: "100 %",
-              shot: { src: licitDespues, w: 1848, h: 1064, alt: "Cuadro de costo con el director al 100 % y un total de 286.560.000, en rojo" },
-              result: "Total: $286.560.000. Supera el presupuesto oficial y el resumen se pone rojo.",
-            },
-          ],
+          title: "El módulo real de costos",
+          text: "El equipo cambia cualquier dato y la pantalla recalcula en el momento. Cada cifra dice si viene del pliego o si la propuso la IA.",
+          shot: { src: licitAntes, w: 1848, h: 1064, alt: "Cuadro de costo con un total de 228.240.000 y la procedencia de cada cifra" },
           caption: "Capturas del módulo real con datos de prueba.",
           details: [
             {
@@ -184,7 +158,7 @@ export const work = [
           { value: "69", label: "chapters read in 3 min 49 s" },
         ],
         figuresNote: "Data as of December 21, 2026. The reading is from a single run on November 26, and the time includes drafting the cost, which is then ready for a person to review.",
-        title: "From the portal to the bid",
+        title: "How it works inside",
         steps: [
           {
             name: "Find",
@@ -197,19 +171,6 @@ export const work = [
             text: "At 8:00 a.m. the opportunities reach Slack. The team reacts to the message and the system does the rest.",
             shot: { src: licitReacciones, w: 700, h: 505, alt: "Branching flow that acts on the team's reaction in Slack" },
             caption: "The flow that answers the reactions. Each branch is a possible decision.",
-            message: {
-              fields: [
-                ["Portal", "SECOP"],
-                ["Entity", "Gobernación Norte de Santander"],
-                ["Title", "Reforestation and fencing (Selection phase)"],
-                ["Purpose", "Recovery and sustainability of the department's ecosystem functions through the reforestation and fencing of specific areas in Norte de Santander"],
-                ["Reference", "LP-SMARNS-03227-2026"],
-                ["Amount", "COP 2,699,877,551"],
-                ["Closes", "08-Oct-2026 08:00"],
-              ],
-              reactions: ["👍 Opens the study, creates the folder and schedules the closing date", "❌ Discards it"],
-              note: "Recreated from a real message, translated, about a public process that has already closed.",
-            },
           },
           {
             name: "Read the tender",
@@ -239,21 +200,9 @@ export const work = [
           },
         ],
         cost: {
-          title: "The AI proposes, formulas add up",
-          text: "If someone changes a value, the screen recalculates at once. Try the director's dedication.",
-          legend: "Director's dedication",
-          options: [
-            {
-              label: "50%",
-              shot: { src: licitAntes, w: 1848, h: 1064, alt: "Cost table with the director at 50% and a total of 228,240,000" },
-              result: "Total: COP 228,240,000, within the official budget of COP 240,000,000.",
-            },
-            {
-              label: "100%",
-              shot: { src: licitDespues, w: 1848, h: 1064, alt: "Cost table with the director at 100% and a total of 286,560,000, in red" },
-              result: "Total: COP 286,560,000. It exceeds the official budget and the summary turns red.",
-            },
-          ],
+          title: "The real cost module",
+          text: "The team changes any value and the screen recalculates at once. Each figure says whether it comes from the tender or was proposed by the AI.",
+          shot: { src: licitAntes, w: 1848, h: 1064, alt: "Cost table with a total of 228,240,000 and the source of each figure" },
           caption: "Screenshots of the real module with test data. The interface is in Spanish.",
           details: [
             {
