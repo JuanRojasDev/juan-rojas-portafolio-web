@@ -117,7 +117,7 @@ const Rail = styled.ol`
       display: grid;
       grid-template-columns: 1fr;
       place-items: center;
-      width: 44px;
+      width: 100%;
       min-height: 44px;
       padding: 0;
     }
@@ -133,6 +133,7 @@ const Rail = styled.ol`
 
     li {
       position: relative;
+      flex: 1;
     }
   }
 `;
