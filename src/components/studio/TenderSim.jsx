@@ -11,7 +11,8 @@ import { BUDGET, WORKERS, costTotal, flows, tenderSim } from "../../data/tenderS
    Make que activa cada una. Todo ocurre en el navegador. */
 const EASE = "cubic-bezier(0.23, 1, 0.32, 1)";
 const TICK = 520;
-const TOP = 24;
+// En celular se deja libre el boton del menu, que flota arriba a la derecha
+const topGap = () => (window.innerWidth <= 760 ? 84 : 24);
 
 const appear = keyframes`
   from { opacity: 0; transform: translateY(8px); }
@@ -265,7 +266,18 @@ const Sidebar = styled.nav`
     }
 
     ul {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    button {
+      gap: 0.35rem;
+      padding: 0 0.45rem;
+    }
+  }
+
+  @media (max-width: 360px) {
+    button {
+      font-size: 0.875rem;
     }
   }
 `;
@@ -1022,14 +1034,14 @@ const TenderSim = ({ language, labels }) => {
     titleRef.current.focus({ preventScroll: true });
     const { top } = frameRef.current.getBoundingClientRect();
     if (top > 8 && top < window.innerHeight * 0.2) return;
-    scrollPage(window.scrollY + top - TOP);
+    scrollPage(window.scrollY + top - topGap());
   }, [view, thread, decision]);
 
   // Al activar un flujo, que se vea; el foco pasa a el si se perdio
   useEffect(() => {
     if (!running) return;
     const rect = makeRef.current.getBoundingClientRect();
-    const extra = Math.min(rect.bottom + 16 - window.innerHeight, rect.top - TOP);
+    const extra = Math.min(rect.bottom + 16 - window.innerHeight, rect.top - topGap());
     if (extra > 0) scrollPage(window.scrollY + extra);
     if (document.activeElement === document.body)
       makeRef.current.querySelector("h3").focus({ preventScroll: true });
