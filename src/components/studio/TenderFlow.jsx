@@ -309,6 +309,12 @@ const Switch = styled.fieldset`
     font-size: 1rem;
   }
 
+  @media (max-width: 560px) {
+    legend {
+      width: 100%;
+    }
+  }
+
   label {
     position: relative;
     display: inline-flex;

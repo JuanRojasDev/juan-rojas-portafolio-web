@@ -1,7 +1,16 @@
 // ─── Capturas ───
 // Generadas desde cada sitio en vivo y optimizadas; viven en el repo para no
 // depender de ningún servicio externo.
-import licitacionesIa from "../images/work/licitaciones-ia.jpg";
+import licitPortada from "../images/work/licitaciones/licit-portada.jpg";
+import licitPortales from "../images/work/licitaciones/licit-portales.jpg";
+import licitReacciones from "../images/work/licitaciones/licit-reacciones.jpg";
+import licitAnalisis from "../images/work/licitaciones/licit-analisis.jpg";
+import licitContraste from "../images/work/licitaciones/licit-contraste.jpg";
+import licitLector from "../images/work/licitaciones/licit-lector.jpg";
+import licitAntes from "../images/work/licitaciones/licit-antes.jpg";
+import licitDespues from "../images/work/licitaciones/licit-despues.jpg";
+import licitFlujo from "../images/work/licitaciones/licit-flujo.jpg";
+import licitSupuestos from "../images/work/licitaciones/licit-supuestos.jpg";
 import aitecShot from "../images/work/aitec.jpg";
 import snakeMeta from "../images/work/snake-meta.jpg";
 import aktua from "../images/work/aktua.jpg";
@@ -89,10 +98,14 @@ export const work = [
           {
             name: "Encontrar",
             text: "A las 6:00 a. m. el sistema consulta los portales y guarda lo nuevo en una sola base. Si un portal falla, sigue con los demás.",
+            shot: { src: licitPortales, w: 1240, h: 505, alt: "Flujo en Make que consulta los portales uno tras otro; cada uno tiene un salto si falla" },
+            caption: "Parte del flujo real en Make. Los círculos verdes saltan el portal que falle.",
           },
           {
             name: "Decidir en Slack",
             text: "A las 8:00 a. m. las oportunidades llegan a Slack. El equipo reacciona al mensaje y el sistema hace el resto.",
+            shot: { src: licitReacciones, w: 700, h: 505, alt: "Flujo ramificado que actúa según la reacción del equipo en Slack" },
+            caption: "El flujo que responde a las reacciones. Cada rama es una decisión posible.",
             message: {
               fields: [
                 ["Portal", "SECOP"],
@@ -109,6 +122,8 @@ export const work = [
           {
             name: "Leer el pliego",
             text: "Los agentes extraen la experiencia exigida, los indicadores financieros y los entregables. Cuando el documento no trae un dato, lo dicen.",
+            shot: { src: licitAnalisis, w: 1240, h: 505, alt: "Flujo con agentes que leen los documentos y publican el análisis en Slack" },
+            caption: "El flujo que analiza la experiencia y el alcance.",
             quote: {
               text: "«…basándome en la información disponible en esta página, no es posible extraer: 1. Número mínimo o máximo de proyectos o referencias a presentar.»",
               note: "Respuesta real del agente, 18 de diciembre de 2026. Solo tenía el aviso, no el pliego.",
@@ -117,16 +132,48 @@ export const work = [
           {
             name: "Comprobar si cumple",
             text: "Otro agente compara cada requisito con la experiencia registrada de la empresa. También propone candidatos para cada cargo, que una persona verifica.",
+            shot: { src: licitContraste, w: 1240, h: 505, alt: "Agente que compara los requisitos con la experiencia de la empresa" },
+            caption: "El agente que contrasta los requisitos con la experiencia.",
           },
           {
             name: "Calcular el costo",
             text: "Los agentes arman el primer cuadro, pero la IA no hace las cuentas finales: el sistema recalcula cada total con fórmulas y muestra de dónde salió cada cifra.",
+            shot: { src: licitLector, w: 980, h: 430, alt: "Tres pasos: recibir un capítulo, extraer los hechos y devolverlos" },
+            caption: "El agente lector. Se ejecuta una vez por capítulo.",
           },
           {
             name: "Preparar la oferta",
             text: "El sistema no presenta ofertas. El equipo revisa el costo, reúne los soportes, conforma consorcios, responde observaciones y firma.",
           },
         ],
+        cost: {
+          title: "La IA propone y las fórmulas suman",
+          text: "Si alguien cambia un dato, la pantalla recalcula en el momento. Prueba con la dedicación del director.",
+          legend: "Dedicación del director",
+          options: [
+            {
+              label: "50 %",
+              shot: { src: licitAntes, w: 1848, h: 1064, alt: "Cuadro de costo con el director al 50 % y un total de 228.240.000" },
+              result: "Total: $228.240.000, dentro del presupuesto oficial de $240.000.000.",
+            },
+            {
+              label: "100 %",
+              shot: { src: licitDespues, w: 1848, h: 1064, alt: "Cuadro de costo con el director al 100 % y un total de 286.560.000, en rojo" },
+              result: "Total: $286.560.000. Supera el presupuesto oficial y el resumen se pone rojo.",
+            },
+          ],
+          caption: "Capturas del módulo real con datos de prueba.",
+          details: [
+            {
+              shot: { src: licitFlujo, w: 1848, h: 962, alt: "Formas de pago y flujo de caja mes a mes" },
+              caption: "Formas de pago y flujo de caja mes a mes, con datos de prueba.",
+            },
+            {
+              shot: { src: licitSupuestos, w: 1848, h: 568, alt: "Lista de supuestos que declara el agente" },
+              caption: "Lo que el agente supuso, escrito para que una persona lo revise.",
+            },
+          ],
+        },
       },
       en: {
         labels: { zoom: "Enlarge", close: "Close" },
@@ -141,10 +188,14 @@ export const work = [
           {
             name: "Find",
             text: "At 6:00 a.m. the system checks the portals and saves what is new in a single database. If one portal fails, it carries on with the rest.",
+            shot: { src: licitPortales, w: 1240, h: 505, alt: "Make flow that checks the portals one after another, each with a skip if it fails" },
+            caption: "Part of the real flow in Make. The green circles skip any portal that fails.",
           },
           {
             name: "Decide in Slack",
             text: "At 8:00 a.m. the opportunities reach Slack. The team reacts to the message and the system does the rest.",
+            shot: { src: licitReacciones, w: 700, h: 505, alt: "Branching flow that acts on the team's reaction in Slack" },
+            caption: "The flow that answers the reactions. Each branch is a possible decision.",
             message: {
               fields: [
                 ["Portal", "SECOP"],
@@ -161,6 +212,8 @@ export const work = [
           {
             name: "Read the tender",
             text: "The agents extract the required experience, the financial indicators and the deliverables. When the document lacks a fact, they say so.",
+            shot: { src: licitAnalisis, w: 1240, h: 505, alt: "Flow with agents that read the documents and post the analysis to Slack" },
+            caption: "The flow that analyzes experience and scope.",
             quote: {
               text: "“…based on the information available on this page, it is not possible to extract: 1. Minimum or maximum number of projects or references to submit.”",
               note: "Real answer from the agent, translated, December 18, 2026. It only had the notice, not the full tender.",
@@ -169,20 +222,52 @@ export const work = [
           {
             name: "Check the fit",
             text: "Another agent compares each requirement with the company's registered experience. It also suggests candidates for each role, and a person verifies them.",
+            shot: { src: licitContraste, w: 1240, h: 505, alt: "Agent that compares the requirements with the company's experience" },
+            caption: "The agent that checks the requirements against the experience.",
           },
           {
             name: "Work out the cost",
             text: "The agents build the first table, but the AI does not do the final math: the system recalculates every total with formulas and shows where each figure came from.",
+            shot: { src: licitLector, w: 980, h: 430, alt: "Three steps: receive a chapter, extract the facts and return them" },
+            caption: "The reader agent. It runs once per chapter.",
           },
           {
             name: "Prepare the bid",
             text: "The system does not submit bids. The team reviews the cost, gathers the documents, forms consortia, answers comments and signs.",
           },
         ],
+        cost: {
+          title: "The AI proposes, formulas add up",
+          text: "If someone changes a value, the screen recalculates at once. Try the director's dedication.",
+          legend: "Director's dedication",
+          options: [
+            {
+              label: "50%",
+              shot: { src: licitAntes, w: 1848, h: 1064, alt: "Cost table with the director at 50% and a total of 228,240,000" },
+              result: "Total: COP 228,240,000, within the official budget of COP 240,000,000.",
+            },
+            {
+              label: "100%",
+              shot: { src: licitDespues, w: 1848, h: 1064, alt: "Cost table with the director at 100% and a total of 286,560,000, in red" },
+              result: "Total: COP 286,560,000. It exceeds the official budget and the summary turns red.",
+            },
+          ],
+          caption: "Screenshots of the real module with test data. The interface is in Spanish.",
+          details: [
+            {
+              shot: { src: licitFlujo, w: 1848, h: 962, alt: "Payment terms and month-by-month cash flow" },
+              caption: "Payment terms and month-by-month cash flow, with test data.",
+            },
+            {
+              shot: { src: licitSupuestos, w: 1848, h: 568, alt: "List of assumptions the agent declares" },
+              caption: "What the agent assumed, written down for a person to review.",
+            },
+          ],
+        },
       },
     },
     gallery: [
-      { src: licitacionesIa, alt: "Una frase del pliego convertida en datos con su cita", hero: true },
+      { src: licitPortada, alt: "Cuadro de costo con la procedencia de cada cifra, con datos de prueba", hero: true },
     ],
   },
   {
