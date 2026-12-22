@@ -1,7 +1,7 @@
-import React, { useRef } from "react";
+import React from "react";
 import styled from "styled-components";
 import { RevealBlock } from "./Reveal";
-import { getLenis } from "./SmoothScroll";
+import Shot from "./Shot";
 import TenderSim from "./TenderSim";
 import { tenderSim } from "../../data/tenderSim";
 
@@ -148,119 +148,6 @@ const Quote = styled.blockquote`
   line-height: 1.55;
 `;
 
-/* ─── Capturas: se abren grandes, porque los flujos tienen letra pequena ─── */
-const ShotButton = styled.button`
-  display: block;
-  width: 100%;
-  padding: 0;
-  overflow: hidden;
-  border: 1px solid var(--rule);
-  border-radius: 10px;
-  background: #f5f5f5;
-  cursor: zoom-in;
-
-  img {
-    display: block;
-    width: 100%;
-    height: auto;
-  }
-`;
-
-const Dialog = styled.dialog`
-  width: min(96vw, 1848px);
-  max-width: none;
-  max-height: 92vh;
-  margin: auto;
-  padding: 0;
-  overflow: hidden;
-  border: 0;
-  border-radius: 10px;
-  background: var(--paper);
-  color: var(--ink);
-
-  &[open] {
-    display: flex;
-    flex-direction: column;
-  }
-
-  &::backdrop {
-    background: rgba(20, 21, 23, 0.72);
-  }
-
-  header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 1rem;
-    padding: 0.6rem 0.6rem 0.6rem 1.25rem;
-    border-bottom: 1px solid var(--rule);
-    font-size: 0.9375rem;
-    line-height: 1.35;
-  }
-
-  header button {
-    flex: none;
-    min-height: 44px;
-    padding: 0 1.1rem;
-    border: 1px solid var(--rule-solid);
-    border-radius: 999px;
-    background: none;
-    color: inherit;
-    font: inherit;
-    cursor: pointer;
-  }
-
-  .shot {
-    overflow: auto;
-    overscroll-behavior: contain;
-  }
-
-  /* En celular la imagen conserva un tamano legible y se desplaza */
-  img {
-    display: block;
-    width: 100%;
-    min-width: 1100px;
-    height: auto;
-  }
-`;
-
-const Shot = ({ shot, labels }) => {
-  const dialogRef = useRef(null);
-
-  const open = () => {
-    dialogRef.current.showModal();
-    getLenis()?.stop();
-  };
-
-  return (
-    <>
-      <ShotButton
-        type="button"
-        onClick={open}
-        aria-label={`${labels.zoom}: ${shot.alt}`}
-      >
-        <img src={shot.src} alt="" width={shot.w} height={shot.h} loading="lazy" />
-      </ShotButton>
-      <Dialog
-        ref={dialogRef}
-        aria-label={shot.alt}
-        onClose={() => getLenis()?.start()}
-        onClick={(e) => e.target === e.currentTarget && e.currentTarget.close()}
-      >
-        <header>
-          <span>{shot.alt}</span>
-          <button type="button" onClick={() => dialogRef.current.close()}>
-            {labels.close}
-          </button>
-        </header>
-        <div className="shot" data-lenis-prevent>
-          <img src={shot.src} alt={shot.alt} width={shot.w} height={shot.h} loading="lazy" />
-        </div>
-      </Dialog>
-    </>
-  );
-};
-
 /* ─── El modulo real de costos ─── */
 const Cost = styled.div`
   margin-top: clamp(4rem, 9vw, 8rem);
@@ -323,7 +210,7 @@ const TenderFlow = ({ data, language }) => {
           <Heading id="ejercicio">{tenderSim[language].title}</Heading>
           <Text>{tenderSim[language].lead}</Text>
         </RevealBlock>
-        <TenderSim language={language} />
+        <TenderSim language={language} labels={labels} />
       </Exercise>
 
       <RevealBlock y={24}>
